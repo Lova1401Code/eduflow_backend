@@ -10,6 +10,20 @@ import { GradesModule } from './modules/grades/grades.module';
 import { AbsencesModule } from './modules/absences/absences.module';
 import { ParentsModule } from './modules/parents/parents.module';
 import { PaymentsModule } from './modules/payments/payments.module';
+import { TimetableModule } from './modules/timetable/timetable.module';
+import { AssignmentsModule } from './modules/assignments/assignments.module';
+import { MessagingModule } from './modules/messaging/messaging.module';
+import { HomeworkModule } from './modules/homework/homework.module';
+import { DisciplinesModule } from './modules/disciplines/disciplines.module';
+import { NewsModule } from './modules/news/news.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { AdmissionsModule } from './modules/admissions/admissions.module';
+import { ExamResultsModule } from './modules/exam-results/exam-results.module';
+import { AcademicConfigModule } from './modules/academic-config/academic-config.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { DeliveryModule } from './modules/delivery/delivery.module';
+import { PublicModule } from './modules/public/public.module';
+import { PortalModule } from './modules/portal/portal.module';
 
 @Module({
   imports: [
@@ -23,6 +37,20 @@ import { PaymentsModule } from './modules/payments/payments.module';
     AbsencesModule,
     ParentsModule,
     PaymentsModule,
+    TimetableModule,
+    AssignmentsModule,
+    MessagingModule,
+    HomeworkModule,
+    DisciplinesModule,
+    NewsModule,
+    NotificationsModule,
+    AdmissionsModule,
+    ExamResultsModule,
+    AcademicConfigModule,
+    DashboardModule,
+    DeliveryModule,
+    PublicModule,
+    PortalModule,
   ],
   controllers: [AppController],
 })

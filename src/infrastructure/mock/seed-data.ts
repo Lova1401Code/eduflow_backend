@@ -71,6 +71,69 @@ export interface AcademicConfigRecord {
   periods: { id: string; label: string; start: string; end: string }[];
 }
 
+export interface TimetableSlotRecord {
+  id: string; day: number; start: string; end: string; subjectId: string; room: string;
+}
+export interface TimetableRecord {
+  classId: string; slots: TimetableSlotRecord[];
+}
+
+export interface AssignmentRecord {
+  id: string; teacherId: string; classId: string; subjectId: string;
+  isResponsible: boolean; createdAt: string;
+}
+
+export interface ConversationRecord {
+  id: string; participantIds: string[]; participantRoles: string[];
+  studentId: string | null; subject: string; updatedAt: string;
+}
+
+export interface MessageRecord {
+  id: string; conversationId: string; senderId: string;
+  senderRole: string; body: string; createdAt: string;
+}
+
+export interface HomeworkRecord {
+  id: string; teacherId: string; classId: string; subjectId: string;
+  title: string; description: string; dueDate: string;
+  hasFile: boolean; fileName: string | null; fileDataUrl: string | null;
+  createdAt: string;
+}
+
+export interface HomeworkSubmissionRecord {
+  id: string; homeworkId: string; studentId: string;
+  note: string; fileName: string | null; fileDataUrl: string | null;
+  createdAt: string;
+}
+
+export interface DisciplineRecord {
+  id: string; title: string; category: string; target: string;
+  date: string; author: string; published: boolean; description: string;
+}
+
+export interface NewsRecord {
+  id: string; slug: string; title: string; excerpt: string;
+  content: string; category: string; date: string; image: string; author: string;
+}
+
+export interface NotificationRecord {
+  id: string; title: string; message: string; role: string;
+  link: string; read: boolean; type: string;
+  studentIds?: string[]; createdAt: string;
+}
+
+export interface AdmissionRequestRecord {
+  id: string; firstName: string; lastName: string; gender: string;
+  birthDate: string; phone: string; email: string; parentName: string;
+  levelRequested: string; exam: string; year: string;
+  status: string; notes: string; createdAt: string; updatedAt?: string;
+}
+
+export interface ExamResultRecord {
+  id: string; exam: string; year: string; rate: string;
+  mentions: string; published: boolean;
+}
+
 export interface SeedData {
   users: UserRecord[];
   students: StudentRecord[];
@@ -82,8 +145,44 @@ export interface SeedData {
   parents: ParentRecord[];
   payments: PaymentRecord[];
   academicConfig: AcademicConfigRecord;
+  timetable: TimetableRecord[];
+  assignments: AssignmentRecord[];
+  conversations: ConversationRecord[];
+  messages: MessageRecord[];
+  homeworks: HomeworkRecord[];
+  homeworkSubmissions: HomeworkSubmissionRecord[];
+  disciplines: DisciplineRecord[];
+  news: NewsRecord[];
+  notifications: NotificationRecord[];
+  admissionRequests: AdmissionRequestRecord[];
+  examResults: ExamResultRecord[];
+  dashboardStats: any;
+  outbox: any[];
+  school: any;
+  director: any;
+  about: any;
+  whyChoose: any[];
+  levels: any[];
+  series: any[];
+  events: any[];
+  infrastructures: any[];
+  administration: any[];
+  partners: any[];
+  orgChart: any;
+  admissions: any;
+  schoolLife: any;
+  results: any;
+  calendar: any;
+  faq: any[];
+  downloads: any[];
+  testimonials: any[];
+  gallery: any[];
+  team: any[];
+  publicStats: any;
+  formations: any[];
 }
 
+// Phase 1 exports
 export const seedUsers: UserRecord[] = [
   {
     "id": "usr-001",
@@ -151,7 +250,6 @@ export const seedUsers: UserRecord[] = [
     "studentId": "stu-001"
   }
 ];
-
 export const seedStudents: StudentRecord[] = [
   {
     "id": "stu-001",
@@ -904,7 +1002,6 @@ export const seedStudents: StudentRecord[] = [
     "enrolledAt": "2025-05-01"
   }
 ];
-
 export const seedTeachers: TeacherRecord[] = [
   {
     "id": "tch-001",
@@ -1198,7 +1295,6 @@ export const seedTeachers: TeacherRecord[] = [
     "hireDate": "2011-02-15"
   }
 ];
-
 export const seedClasses: ClassRecord[] = [
   {
     "id": "cls-001",
@@ -1264,7 +1360,6 @@ export const seedClasses: ClassRecord[] = [
     "studentCount": 7
   }
 ];
-
 export const seedSubjects: SubjectRecord[] = [
   {
     "id": "subj-001",
@@ -1323,7 +1418,6 @@ export const seedSubjects: SubjectRecord[] = [
     "description": "Algorithmique et bureautique"
   }
 ];
-
 export const seedGrades: GradeRecord[] = [
   {
     "id": "grd-001",
@@ -3726,7 +3820,6 @@ export const seedGrades: GradeRecord[] = [
     "comment": ""
   }
 ];
-
 export const seedAbsences: AbsenceRecord[] = [
   {
     "id": "abs-001",
@@ -4136,7 +4229,6 @@ export const seedAbsences: AbsenceRecord[] = [
     "createdAt": "2026-06-25T09:15:00.000Z"
   }
 ];
-
 export const seedParents: ParentRecord[] = [
   {
     "id": "par-001",
@@ -4212,7 +4304,6 @@ export const seedParents: ParentRecord[] = [
     ]
   }
 ];
-
 export const seedPayments: PaymentRecord[] = [
   {
     "id": "pay-001",
@@ -4449,7 +4540,6 @@ export const seedPayments: PaymentRecord[] = [
     "note": "Chèque à l'encaissement"
   }
 ];
-
 export const seedAcademicConfig: AcademicConfigRecord = {
   "periodMode": "semestre",
   "yearLabel": "2025–2026",
@@ -4499,3 +4589,2799 @@ export const seedAcademicConfig: AcademicConfigRecord = {
     }
   ]
 };
+
+// Phase 2 exports
+export const seedTimetable: TimetableRecord[] = [
+  {
+    "classId": "cls-001",
+    "slots": [
+      {
+        "id": "slot-001",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-002",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-003",
+        "day": 1,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-004",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-004",
+        "day": 1,
+        "start": "11:15",
+        "end": "12:15",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-005",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-006",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-001",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-007",
+        "day": 2,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-006",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-008",
+        "day": 2,
+        "start": "11:15",
+        "end": "12:15",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-009",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-003",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-010",
+        "day": 3,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-011",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-012",
+        "day": 3,
+        "start": "11:15",
+        "end": "12:15",
+        "subjectId": "subj-007",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-013",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-004",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-014",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-015",
+        "day": 4,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-016",
+        "day": 4,
+        "start": "11:15",
+        "end": "12:15",
+        "subjectId": "subj-006",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-017",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-018",
+        "day": 5,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-019",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-007",
+        "room": "A-12"
+      },
+      {
+        "id": "slot-020",
+        "day": 5,
+        "start": "11:15",
+        "end": "12:15",
+        "subjectId": "subj-004",
+        "room": "A-12"
+      }
+    ]
+  },
+  {
+    "classId": "cls-002",
+    "slots": [
+      {
+        "id": "slot-101",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-003",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-102",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-001",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-103",
+        "day": 1,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-104",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-004",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-105",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-106",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-107",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-006",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-108",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-109",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-110",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "A-14"
+      },
+      {
+        "id": "slot-111",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "A-14"
+      }
+    ]
+  },
+  {
+    "classId": "cls-003",
+    "slots": [
+      {
+        "id": "slot-201",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-202",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-203",
+        "day": 1,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-004",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-204",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-205",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-206",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-207",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-006",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-208",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-209",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-210",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "B-21"
+      },
+      {
+        "id": "slot-211",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-004",
+        "room": "B-21"
+      }
+    ]
+  },
+  {
+    "classId": "cls-004",
+    "slots": [
+      {
+        "id": "slot-301",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-003",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-302",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-001",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-303",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-304",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-004",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-305",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-306",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-307",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-006",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-308",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-309",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-310",
+        "day": 5,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "B-22"
+      },
+      {
+        "id": "slot-311",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "B-22"
+      }
+    ]
+  },
+  {
+    "classId": "cls-005",
+    "slots": [
+      {
+        "id": "slot-401",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-402",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-403",
+        "day": 1,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-404",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-004",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-405",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-406",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-407",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-006",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-408",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-409",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-410",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "C-31"
+      },
+      {
+        "id": "slot-411",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-004",
+        "room": "C-31"
+      }
+    ]
+  },
+  {
+    "classId": "cls-006",
+    "slots": [
+      {
+        "id": "slot-501",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-003",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-502",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-001",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-503",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-504",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-004",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-505",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-506",
+        "day": 3,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-001",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-507",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-006",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-508",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-509",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-510",
+        "day": 5,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "C-32"
+      },
+      {
+        "id": "slot-511",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "C-32"
+      }
+    ]
+  },
+  {
+    "classId": "cls-007",
+    "slots": [
+      {
+        "id": "slot-601",
+        "day": 1,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-602",
+        "day": 1,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-002",
+        "room": "Labo 2"
+      },
+      {
+        "id": "slot-603",
+        "day": 1,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-004",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-604",
+        "day": 2,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-003",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-605",
+        "day": 2,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-005",
+        "room": "Labo 1"
+      },
+      {
+        "id": "slot-606",
+        "day": 3,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-001",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-607",
+        "day": 3,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-006",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-608",
+        "day": 4,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-008",
+        "room": "Info"
+      },
+      {
+        "id": "slot-609",
+        "day": 4,
+        "start": "09:00",
+        "end": "10:00",
+        "subjectId": "subj-003",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-610",
+        "day": 5,
+        "start": "08:00",
+        "end": "09:00",
+        "subjectId": "subj-007",
+        "room": "C-33"
+      },
+      {
+        "id": "slot-611",
+        "day": 5,
+        "start": "10:15",
+        "end": "11:15",
+        "subjectId": "subj-001",
+        "room": "C-33"
+      }
+    ]
+  }
+];
+export const seedAssignments: AssignmentRecord[] = [
+  {
+    "id": "asg-001",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-002",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-002",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-003",
+    "teacherId": "tch-002",
+    "classId": "cls-002",
+    "subjectId": "subj-002",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-004",
+    "teacherId": "tch-002",
+    "classId": "cls-002",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-005",
+    "teacherId": "tch-003",
+    "classId": "cls-003",
+    "subjectId": "subj-003",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-006",
+    "teacherId": "tch-004",
+    "classId": "cls-004",
+    "subjectId": "subj-004",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-007",
+    "teacherId": "tch-004",
+    "classId": "cls-004",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-008",
+    "teacherId": "tch-005",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-009",
+    "teacherId": "tch-006",
+    "classId": "cls-006",
+    "subjectId": "subj-006",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-010",
+    "teacherId": "tch-006",
+    "classId": "cls-006",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-011",
+    "teacherId": "tch-007",
+    "classId": "cls-007",
+    "subjectId": "subj-007",
+    "isResponsible": true,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-012",
+    "teacherId": "tch-009",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-013",
+    "teacherId": "tch-010",
+    "classId": "cls-002",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-014",
+    "teacherId": "tch-008",
+    "classId": "cls-003",
+    "subjectId": "subj-008",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-015",
+    "teacherId": "tch-012",
+    "classId": "cls-004",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-016",
+    "teacherId": "tch-013",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-017",
+    "teacherId": "tch-002",
+    "classId": "cls-005",
+    "subjectId": "subj-005",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-018",
+    "teacherId": "tch-014",
+    "classId": "cls-006",
+    "subjectId": "subj-001",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-019",
+    "teacherId": "tch-015",
+    "classId": "cls-007",
+    "subjectId": "subj-007",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "asg-020",
+    "teacherId": "tch-011",
+    "classId": "cls-003",
+    "subjectId": "subj-003",
+    "isResponsible": false,
+    "createdAt": "2025-09-01T08:00:00.000Z"
+  }
+];
+export const seedConversations: ConversationRecord[] = [
+  {
+    "id": "conv-001",
+    "participantIds": [
+      "usr-004",
+      "usr-002"
+    ],
+    "participantRoles": [
+      "parent",
+      "teacher"
+    ],
+    "studentId": "stu-001",
+    "subject": "Suivi scolaire — Hery",
+    "updatedAt": "2026-07-22T10:00:00.000Z"
+  },
+  {
+    "id": "conv-002",
+    "participantIds": [
+      "usr-004",
+      "usr-002"
+    ],
+    "participantRoles": [
+      "parent",
+      "teacher"
+    ],
+    "studentId": "stu-002",
+    "subject": "Absences — Voahirana",
+    "updatedAt": "2026-07-21T16:20:00.000Z"
+  },
+  {
+    "id": "conv-003",
+    "participantIds": [
+      "usr-005",
+      "usr-002"
+    ],
+    "participantRoles": [
+      "student",
+      "teacher"
+    ],
+    "studentId": "stu-001",
+    "subject": "Question sur le devoir de maths",
+    "updatedAt": "2026-07-23T08:15:00.000Z"
+  }
+];
+export const seedMessages: MessageRecord[] = [
+  {
+    "id": "msg-001",
+    "conversationId": "conv-001",
+    "senderId": "usr-004",
+    "senderRole": "parent",
+    "body": "Bonjour, comment se passe le trimestre pour Hery ?",
+    "createdAt": "2026-07-22T09:55:00.000Z"
+  },
+  {
+    "id": "msg-002",
+    "conversationId": "conv-001",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Bonjour, Hery progresse bien en mathématiques. Je reste disponible pour un échange.",
+    "createdAt": "2026-07-22T10:00:00.000Z"
+  },
+  {
+    "id": "msg-003",
+    "conversationId": "conv-002",
+    "senderId": "usr-004",
+    "senderRole": "parent",
+    "body": "Bonjour, Voahirana a été absente lundi pour un rendez-vous médical. Est-ce noté ?",
+    "createdAt": "2026-07-21T16:10:00.000Z"
+  },
+  {
+    "id": "msg-004",
+    "conversationId": "conv-002",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Oui, l'absence est enregistrée et justifiée. Merci de nous avoir prévenus.",
+    "createdAt": "2026-07-21T16:20:00.000Z"
+  },
+  {
+    "id": "msg-005",
+    "conversationId": "conv-003",
+    "senderId": "usr-005",
+    "senderRole": "student",
+    "body": "Bonjour Monsieur, je n'ai pas bien compris l'exercice 3 du devoir. Pouvez-vous m'aider ?",
+    "createdAt": "2026-07-23T08:00:00.000Z"
+  },
+  {
+    "id": "msg-006",
+    "conversationId": "conv-003",
+    "senderId": "usr-002",
+    "senderRole": "teacher",
+    "body": "Bien sûr. Relis la page 42 du manuel, et regarde l'exemple 2. On en reparle en classe demain.",
+    "createdAt": "2026-07-23T08:15:00.000Z"
+  }
+];
+export const seedHomeworks: HomeworkRecord[] = [
+  {
+    "id": "hw-001",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "title": "Exercices chapitre 3",
+    "description": "Faire les exercices 1 à 5 du manuel. Apporter le cahier demain.",
+    "dueDate": "2026-07-30",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-20T10:00:00.000Z"
+  },
+  {
+    "id": "hw-002",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-002",
+    "title": "Fiche de révision — Optique",
+    "description": "Compléter la fiche jointe et réviser les formules du cours.",
+    "dueDate": "2026-08-05",
+    "hasFile": true,
+    "fileName": "fiche-optique.pdf",
+    "fileDataUrl": "data:application/pdf;base64,JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKPD4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovTWVkaWFCb3ggWzAgMCA2MTIgNzkyXQovQ29udGVudHMgNCAwIFIKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0xlbmd0aCA0NAo+PgpzdHJlYW0KQlQKL0YxIDI0IFRmCjEwMCA3MDAgVGQKKFNpZ25hbCBkZXZvaXIpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjA4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNQovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKMzAwCiUlRU9G",
+    "createdAt": "2026-07-22T14:30:00.000Z"
+  },
+  {
+    "id": "hw-003",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-001",
+    "title": "Rédaction — La liberté",
+    "description": "Rédiger un paragraphe argumenté sur le thème de la liberté (15 lignes minimum).",
+    "dueDate": "2026-08-10",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-25T09:00:00.000Z"
+  },
+  {
+    "id": "hw-004",
+    "teacherId": "tch-001",
+    "classId": "cls-001",
+    "subjectId": "subj-003",
+    "title": "Calculs algébriques",
+    "description": "Exercices 12, 13 et 14 page 87 : équations du second degré.",
+    "dueDate": "2026-08-12",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-28T15:20:00.000Z"
+  },
+  {
+    "id": "hw-005",
+    "teacherId": "tch-002",
+    "classId": "cls-002",
+    "subjectId": "subj-002",
+    "title": "Chimie : tableau périodique",
+    "description": "Apprendre les 20 premiers éléments et compléter la fiche distribué en classe.",
+    "dueDate": "2026-08-08",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-21T11:10:00.000Z"
+  },
+  {
+    "id": "hw-006",
+    "teacherId": "tch-003",
+    "classId": "cls-003",
+    "subjectId": "subj-001",
+    "title": "Lecture chapitre 5",
+    "description": "Lire le chapitre 5 du roman étudié et préparer un résumé oral.",
+    "dueDate": "2026-08-15",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-23T08:40:00.000Z"
+  },
+  {
+    "id": "hw-007",
+    "teacherId": "tch-004",
+    "classId": "cls-004",
+    "subjectId": "subj-004",
+    "title": "Dissertation d'histoire",
+    "description": "Sujet : la colonisation de Madagascar au XIXe siècle. Deux pages maximum.",
+    "dueDate": "2026-08-20",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-26T13:15:00.000Z"
+  },
+  {
+    "id": "hw-008",
+    "teacherId": "tch-005",
+    "classId": "cls-005",
+    "subjectId": "subj-006",
+    "title": "Exercices de statistiques",
+    "description": "Calculer moyenne, médiane et écart type de la série donnée en cours.",
+    "dueDate": "2026-08-18",
+    "hasFile": true,
+    "fileName": "statistiques.pdf",
+    "fileDataUrl": null,
+    "createdAt": "2026-07-24T10:05:00.000Z"
+  },
+  {
+    "id": "hw-009",
+    "teacherId": "tch-006",
+    "classId": "cls-006",
+    "subjectId": "subj-002",
+    "title": "Fiche de révision semestre",
+    "description": "Synthétiser les deux derniers chapitres sur une fiche A4 recto verso.",
+    "dueDate": "2026-08-22",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-27T16:45:00.000Z"
+  },
+  {
+    "id": "hw-010",
+    "teacherId": "tch-007",
+    "classId": "cls-007",
+    "subjectId": "subj-008",
+    "title": "Préparation Bac blanc",
+    "description": "Traiter l'épreuve de synthèse distribuée et rapporter les copies la semaine prochaine.",
+    "dueDate": "2026-08-25",
+    "hasFile": false,
+    "fileName": null,
+    "fileDataUrl": null,
+    "createdAt": "2026-07-29T09:30:00.000Z"
+  }
+];
+export const seedHomeworkSubmissions: HomeworkSubmissionRecord[] = [];
+export const seedDisciplines: DisciplineRecord[] = [
+  {
+    "id": "disc-001",
+    "title": "Ponctualité en classe",
+    "category": "Ponctualité",
+    "target": "students",
+    "date": "2026-09-10",
+    "author": "Vie scolaire",
+    "published": true,
+    "description": "Tout élève doit être présent en classe avant le début du premier cours. Trois retards consécutifs non justifiés entraîneront une retenue et une notification aux parents."
+  },
+  {
+    "id": "disc-002",
+    "title": "Interdiction du téléphone portable",
+    "category": "Règlement général",
+    "target": "students",
+    "date": "2026-09-10",
+    "author": "Direction",
+    "published": true,
+    "description": "Le téléphone portable est strictement interdit pendant les cours et les examens. Tout appareil utilisé sera confisqué et remis aux parents."
+  },
+  {
+    "id": "disc-003",
+    "title": "Tenue et comportement en classe",
+    "category": "Comportement",
+    "target": "students",
+    "date": "2026-09-12",
+    "author": "Censeur",
+    "published": true,
+    "description": "Une tenue correcte et un comportement respectueux sont exigés en classe et dans l'enceinte de l'établissement. Le non-respect de ces règles sera signalé aux parents."
+  },
+  {
+    "id": "disc-004",
+    "title": "Remise des notes et assiduité",
+    "category": "Assiduité",
+    "target": "teachers",
+    "date": "2026-09-08",
+    "author": "Proviseur",
+    "published": true,
+    "description": "Chaque enseignant doit remettre ses notes dans les 72 heures suivant l'évaluation et signaler toute absence d'élève non justifiée auprès du secrétariat."
+  },
+  {
+    "id": "disc-005",
+    "title": "Encadrement des sorties scolaires",
+    "category": "Sécurité",
+    "target": "teachers",
+    "date": "2026-09-08",
+    "author": "Direction",
+    "published": true,
+    "description": "Toute sortie scolaire doit être validée par la direction et encadrée par au moins deux enseignants. Une autorisation parentale signée est obligatoire pour chaque élève."
+  },
+  {
+    "id": "disc-006",
+    "title": "Respect du règlement intérieur",
+    "category": "Règlement général",
+    "target": "all",
+    "date": "2026-09-05",
+    "author": "Direction",
+    "published": true,
+    "description": "L'ensemble de la communauté éducative — élèves, parents et enseignants — s'engage à respecter le règlement intérieur de l'établissement. Les manquements sont examinés par le conseil de discipline."
+  }
+];
+export const seedNews: NewsRecord[] = [
+  {
+    "id": "news-001",
+    "slug": "rentree-scolaire-2026",
+    "title": "Rentrée scolaire 2026 : bienvenue à tous les élèves",
+    "excerpt": "L'École Privée EduFlow ouvre ses portes pour une nouvelle année riche en apprentissages.",
+    "content": "L'École Privée EduFlow ouvre ses portes pour une nouvelle année riche en apprentissages.\n\nPrimaires, collégiens et lycéens ont été accueillis par l'équipe pédagogique dans un campus prêt à les accompagner vers la réussite.\n\nNous souhaitons à chaque famille une excellente année scolaire.",
+    "category": "Actualités",
+    "date": "2026-09-07",
+    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "author": "Direction"
+  },
+  {
+    "id": "news-002",
+    "slug": "resultats-baccalaureat-2025",
+    "title": "Résultats exceptionnels au Baccalauréat 2025",
+    "excerpt": "98 % de réussite pour nos terminales, un record pour l'établissement.",
+    "content": "98 % de réussite pour nos terminales, un record pour l'établissement.\n\nToutes les séries (A, C, D, L, OSE) ont affiché d'excellents résultats, avec une forte proportion de mentions.\n\nFélicitations à nos élèves et à leurs enseignants.",
+    "category": "Résultats",
+    "date": "2025-07-20",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "author": "Proviseur"
+  },
+  {
+    "id": "news-003",
+    "slug": "olympiades-mathematiques-2026",
+    "title": "Olympiades de mathématiques : 3 médailles d'or",
+    "excerpt": "Nos élèves brillent au concours national de mathématiques.",
+    "content": "Nos élèves brillent au concours national de mathématiques.\n\nTrois lycéens de la série C ont remporté des médailles d'or, confirmant la qualité de notre enseignement scientifique.",
+    "category": "Concours",
+    "date": "2026-03-15",
+    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    "author": "Département Sciences"
+  },
+  {
+    "id": "news-004",
+    "slug": "journee-portes-ouvertes-mars",
+    "title": "Journée portes ouvertes le 15 mars",
+    "excerpt": "Venez découvrir nos cycles, laboratoires et équipes pédagogiques.",
+    "content": "Venez découvrir nos cycles, laboratoires et équipes pédagogiques.\n\nVisites guidées, ateliers et entretiens avec la direction seront organisés toute la journée.",
+    "category": "Événements",
+    "date": "2026-03-01",
+    "image": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+    "author": "Communication"
+  },
+  {
+    "id": "news-005",
+    "slug": "communique-calendrier-vacances",
+    "title": "Communiqué : calendrier des vacances scolaires",
+    "excerpt": "Publication officielle des dates de vacances pour l'année 2026–2027.",
+    "content": "Publication officielle des dates de vacances pour l'année 2026–2027.\n\nLes familles sont invitées à consulter le calendrier scolaire disponible en téléchargement.",
+    "category": "Communiqués",
+    "date": "2026-08-20",
+    "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+    "author": "Secrétariat"
+  },
+  {
+    "id": "news-006",
+    "slug": "sortie-pedagogique-parc",
+    "title": "Sortie pédagogique au Parc Tsarasaotra",
+    "excerpt": "Les classes de CM2 et 6ème ont découvert la biodiversité locale.",
+    "content": "Les classes de CM2 et 6ème ont découvert la biodiversité locale.\n\nCette sortie s'inscrit dans notre programme d'éducation à l'environnement.",
+    "category": "Sorties pédagogiques",
+    "date": "2026-04-12",
+    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+    "author": "Vie scolaire"
+  },
+  {
+    "id": "news-007",
+    "slug": "semaine-culturelle-malgache",
+    "title": "Semaine culturelle malgache",
+    "excerpt": "Danses, chants et expositions pour célébrer notre patrimoine.",
+    "content": "Danses, chants et expositions pour célébrer notre patrimoine.\n\nToute la communauté éducative a participé à cette semaine festive.",
+    "category": "Événements",
+    "date": "2026-05-10",
+    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80",
+    "author": "Clubs culturels"
+  },
+  {
+    "id": "news-008",
+    "slug": "nouveau-laboratoire-informatique",
+    "title": "Nouveau laboratoire d'informatique inauguré",
+    "excerpt": "40 postes équipés pour renforcer l'enseignement numérique.",
+    "content": "40 postes équipés pour renforcer l'enseignement numérique.\n\nTous les cycles bénéficieront de sessions d'initiation adaptées.",
+    "category": "Actualités",
+    "date": "2026-02-18",
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    "author": "Direction"
+  },
+  {
+    "id": "news-009",
+    "slug": "tournoi-basket-victoire",
+    "title": "Victoire au tournoi interscolaire de basket",
+    "excerpt": "L'équipe EduFlow remporte la finale régionale.",
+    "content": "L'équipe EduFlow remporte la finale régionale.\n\nBravo à nos sportifs et à leurs coachs pour cette belle performance.",
+    "category": "Événements",
+    "date": "2026-06-05",
+    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "author": "EPS"
+  },
+  {
+    "id": "news-010",
+    "slug": "inscriptions-2026-2027-ouvertes",
+    "title": "Inscriptions 2026–2027 ouvertes",
+    "excerpt": "Les familles peuvent dès à présent constituer leur dossier d'admission.",
+    "content": "Les familles peuvent dès à présent constituer leur dossier d'admission.\n\nConsultez la page Inscriptions pour les conditions, documents et calendrier.",
+    "category": "Communiqués",
+    "date": "2026-03-01",
+    "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+    "author": "Secrétariat"
+  },
+  {
+    "id": "news-011",
+    "slug": "remise-diplomes-2025",
+    "title": "Remise des diplômes 2025",
+    "excerpt": "Une cérémonie émouvante pour célébrer la réussite de nos élèves.",
+    "content": "Une cérémonie émouvante pour célébrer la réussite de nos élèves.\n\nParents, enseignants et anciens élèves étaient réunis pour cet événement marquant.",
+    "category": "Événements",
+    "date": "2025-07-25",
+    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80",
+    "author": "Communication"
+  },
+  {
+    "id": "news-012",
+    "slug": "bepc-2025-excellents-resultats",
+    "title": "BEPC 2025 : 97 % de réussite",
+    "excerpt": "Nos collégiens confirment l'excellence du cycle collège.",
+    "content": "Nos collégiens confirment l'excellence du cycle collège.\n\nFélicitations aux élèves de 3ème et à leurs professeurs.",
+    "category": "Résultats",
+    "date": "2025-07-15",
+    "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80",
+    "author": "Censeur"
+  }
+];
+export const seedNotifications: NotificationRecord[] = [
+  {
+    "id": "notif-001",
+    "title": "Nouvel élève inscrit",
+    "message": "Rakoto Hery a été inscrit en 2nde.",
+    "role": "admin",
+    "link": "/admin/eleves",
+    "read": false,
+    "type": "student",
+    "createdAt": "2026-08-03T08:30:00.000Z"
+  },
+  {
+    "id": "notif-002",
+    "title": "Nouvelle note ajoutée",
+    "message": "Examen de Mathématiques — Terminale.",
+    "role": "parent",
+    "studentIds": [
+      "stu-001"
+    ],
+    "link": "/parent/notes",
+    "read": false,
+    "type": "grade",
+    "createdAt": "2026-08-03T07:00:00.000Z"
+  },
+  {
+    "id": "notif-003",
+    "title": "Réunion pédagogique",
+    "message": "Réunion prévue demain à 14h.",
+    "role": "teacher",
+    "link": "/teacher/dashboard",
+    "read": true,
+    "type": "info",
+    "createdAt": "2026-08-02T09:00:00.000Z"
+  },
+  {
+    "id": "notif-004",
+    "title": "Ouverture des inscriptions",
+    "message": "Les inscriptions 2026–2027 sont ouvertes sur le site public.",
+    "role": "all",
+    "link": "/inscriptions",
+    "read": true,
+    "type": "info",
+    "createdAt": "2026-08-01T10:00:00.000Z"
+  }
+];
+export const seedAdmissionRequests: AdmissionRequestRecord[] = [
+  {
+    "id": "adm-001",
+    "firstName": "Tiana",
+    "lastName": "Rasolofo",
+    "gender": "F",
+    "birthDate": "2012-04-15",
+    "phone": "+261 34 55 111 22",
+    "email": "tiana.rasolofo@candidat.eduflow.com",
+    "parentName": "Hery Rasolofo",
+    "levelRequested": "CM2",
+    "exam": "CEPE",
+    "year": "2025",
+    "status": "admis",
+    "notes": "Test d'entrée réussi, dossier complet.",
+    "createdAt": "2026-03-10T08:30:00.000Z"
+  },
+  {
+    "id": "adm-002",
+    "firstName": "Mendrika",
+    "lastName": "Rakoto",
+    "gender": "M",
+    "birthDate": "2011-11-02",
+    "phone": "+261 34 55 222 33",
+    "email": "mendrika.rakoto@candidat.eduflow.com",
+    "parentName": "Voahangy Rakoto",
+    "levelRequested": "CM2",
+    "exam": "CEPE",
+    "year": "2025",
+    "status": "admis",
+    "notes": "",
+    "createdAt": "2026-03-12T09:15:00.000Z"
+  },
+  {
+    "id": "adm-003",
+    "firstName": "Onja",
+    "lastName": "Razafindrakoto",
+    "gender": "F",
+    "birthDate": "2011-08-20",
+    "phone": "+261 34 55 333 44",
+    "email": "onja.razafindrakoto@candidat.eduflow.com",
+    "parentName": "Mamy Razafindrakoto",
+    "levelRequested": "CM2",
+    "exam": "CEPE",
+    "year": "2025",
+    "status": "refusé",
+    "notes": "Dossier incomplet.",
+    "createdAt": "2026-03-15T10:00:00.000Z"
+  },
+  {
+    "id": "adm-004",
+    "firstName": "Fetra",
+    "lastName": "Andrianjaka",
+    "gender": "M",
+    "birthDate": "2010-05-30",
+    "phone": "+261 34 55 444 55",
+    "email": "fetra.andrianjaka@candidat.eduflow.com",
+    "parentName": "Lalao Andrianjaka",
+    "levelRequested": "3ème",
+    "exam": "BEPC",
+    "year": "2025",
+    "status": "admis",
+    "notes": "",
+    "createdAt": "2026-04-02T11:45:00.000Z"
+  },
+  {
+    "id": "adm-005",
+    "firstName": "Hanta",
+    "lastName": "Ravelomanana",
+    "gender": "F",
+    "birthDate": "2010-01-12",
+    "phone": "+261 34 55 555 66",
+    "email": "hanta.ravelomanana@candidat.eduflow.com",
+    "parentName": "Rija Ravelomanana",
+    "levelRequested": "3ème",
+    "exam": "BEPC",
+    "year": "2025",
+    "status": "en attente",
+    "notes": "Entretien à planifier.",
+    "createdAt": "2026-04-05T14:20:00.000Z"
+  },
+  {
+    "id": "adm-006",
+    "firstName": "Tovo",
+    "lastName": "Ratsimbazafy",
+    "gender": "M",
+    "birthDate": "2007-09-18",
+    "phone": "+261 34 55 666 77",
+    "email": "tovo.ratsimbazafy@candidat.eduflow.com",
+    "parentName": "Solo Ratsimbazafy",
+    "levelRequested": "Terminale",
+    "exam": "Baccalauréat",
+    "year": "2025",
+    "status": "admis",
+    "notes": "Série D.",
+    "createdAt": "2026-05-20T08:00:00.000Z"
+  },
+  {
+    "id": "adm-007",
+    "firstName": "Lova",
+    "lastName": "Ramanantsoa",
+    "gender": "F",
+    "birthDate": "2007-06-25",
+    "phone": "+261 34 55 777 88",
+    "email": "lova.ramanantsoa@candidat.eduflow.com",
+    "parentName": "Hery Ramanantsoa",
+    "levelRequested": "Terminale",
+    "exam": "Baccalauréat",
+    "year": "2025",
+    "status": "en attente",
+    "notes": "Série A.",
+    "createdAt": "2026-05-22T13:30:00.000Z"
+  },
+  {
+    "id": "adm-008",
+    "firstName": "Nomenjanahary",
+    "lastName": "Razafy",
+    "gender": "M",
+    "birthDate": "2007-03-05",
+    "phone": "+261 34 55 888 99",
+    "email": "nomenjanahary.razafy@candidat.eduflow.com",
+    "parentName": "Voahangy Razafy",
+    "levelRequested": "Terminale",
+    "exam": "Baccalauréat",
+    "year": "2025",
+    "status": "refusé",
+    "notes": "Redoublement conseillé.",
+    "createdAt": "2026-05-25T16:10:00.000Z"
+  }
+];
+export const seedExamResults: ExamResultRecord[] = [
+  {
+    "id": "res-001",
+    "exam": "CEPE",
+    "year": "2025",
+    "rate": "96 %",
+    "mentions": "58 % de mentions",
+    "published": true
+  },
+  {
+    "id": "res-002",
+    "exam": "CEPE",
+    "year": "2024",
+    "rate": "94 %",
+    "mentions": "52 % de mentions",
+    "published": true
+  },
+  {
+    "id": "res-003",
+    "exam": "BEPC",
+    "year": "2025",
+    "rate": "97 %",
+    "mentions": "62 % de mentions",
+    "published": true
+  },
+  {
+    "id": "res-004",
+    "exam": "BEPC",
+    "year": "2024",
+    "rate": "95 %",
+    "mentions": "58 % de mentions",
+    "published": true
+  },
+  {
+    "id": "res-005",
+    "exam": "Baccalauréat",
+    "year": "2025",
+    "rate": "98 %",
+    "mentions": "71 % de mentions",
+    "published": true
+  },
+  {
+    "id": "res-006",
+    "exam": "Baccalauréat",
+    "year": "2024",
+    "rate": "96 %",
+    "mentions": "68 % de mentions",
+    "published": true
+  }
+];
+export const seedDashboardStats: any = {
+  "enrollments": [
+    {
+      "month": "Août",
+      "count": 45
+    },
+    {
+      "month": "Sept",
+      "count": 120
+    },
+    {
+      "month": "Oct",
+      "count": 38
+    },
+    {
+      "month": "Nov",
+      "count": 25
+    },
+    {
+      "month": "Déc",
+      "count": 18
+    },
+    {
+      "month": "Jan",
+      "count": 32
+    },
+    {
+      "month": "Fév",
+      "count": 28
+    },
+    {
+      "month": "Mar",
+      "count": 41
+    },
+    {
+      "month": "Avr",
+      "count": 22
+    },
+    {
+      "month": "Mai",
+      "count": 15
+    },
+    {
+      "month": "Juin",
+      "count": 10
+    },
+    {
+      "month": "Juil",
+      "count": 8
+    }
+  ],
+  "byLevel": [
+    {
+      "level": "6ème",
+      "count": 7
+    },
+    {
+      "level": "5ème",
+      "count": 7
+    },
+    {
+      "level": "4ème",
+      "count": 8
+    },
+    {
+      "level": "3ème",
+      "count": 7
+    },
+    {
+      "level": "2nde",
+      "count": 7
+    },
+    {
+      "level": "1ère",
+      "count": 7
+    },
+    {
+      "level": "Terminale",
+      "count": 7
+    }
+  ],
+  "gender": [
+    {
+      "name": "Garçons",
+      "value": 25,
+      "fill": "#4f46e5"
+    },
+    {
+      "name": "Filles",
+      "value": 25,
+      "fill": "#a78bfa"
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": 1,
+      "type": "student",
+      "text": "Nouvel élève inscrit : Mialy Razafy (3ème)",
+      "time": "Il y a 15 min"
+    },
+    {
+      "id": 2,
+      "type": "grade",
+      "text": "Nouvelle note ajoutée : Physique — Examen",
+      "time": "Il y a 45 min"
+    },
+    {
+      "id": 3,
+      "type": "teacher",
+      "text": "Nouvel enseignant : Claire Moreau",
+      "time": "Il y a 2 h"
+    },
+    {
+      "id": 4,
+      "type": "student",
+      "text": "Mise à jour profil : Tojo Ramanantsoa",
+      "time": "Il y a 4 h"
+    },
+    {
+      "id": 5,
+      "type": "grade",
+      "text": "Devoir de Français saisi pour la 1ère",
+      "time": "Hier"
+    }
+  ]
+};
+export const seedOutbox: any[] = [];
+export const seedSchool: any = {
+  "name": "École Privée EduFlow",
+  "shortName": "EduFlow",
+  "slogan": "Accompagner chaque élève vers la réussite",
+  "description": "Établissement privé d'enseignement primaire, collège et lycée à Antananarivo, engagé pour l'excellence scolaire et l'épanouissement de chaque élève.",
+  "foundedYear": 2004,
+  "address": "Lot II M 45, Antananarivo 101, Madagascar",
+  "phone": "+261 20 22 123 45",
+  "phoneSecondary": "+261 34 12 345 67",
+  "email": "contact@eduflow.mg",
+  "hours": "Lun — Ven : 7h30 — 17h00",
+  "hoursSaturday": "Sam : 8h00 — 12h00 (accueil administratif)",
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.5!2d47.5079!3d-18.8792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDUyJzQ1LjEiUyA0N8KwMzAnMjguNCJF!5e0!3m2!1sfr!2smg!4v1700000000000",
+  "heroImage": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=80",
+  "social": {
+    "facebook": "https://facebook.com",
+    "instagram": "https://instagram.com",
+    "youtube": "https://youtube.com",
+    "linkedin": "https://linkedin.com"
+  }
+};
+export const seedDirector: any = {
+  "name": "Dr. Ravelo Hasina",
+  "title": "Directrice de l'établissement",
+  "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+  "message": "Depuis plus de 20 ans, notre établissement accompagne les élèves vers la réussite scolaire dans un environnement propice à l'apprentissage. Nous croyons en chaque enfant et nous nous engageons à lui offrir les meilleures conditions pour grandir, apprendre et réussir.",
+  "signature": "Dr. Ravelo Hasina"
+};
+export const seedAbout: any = {
+  "timeline": [
+    {
+      "year": "2004",
+      "title": "Fondation",
+      "description": "Ouverture de l'École Privée EduFlow avec les premières classes de primaire à Antananarivo."
+    },
+    {
+      "year": "2009",
+      "title": "Ouverture du collège",
+      "description": "Extension du campus et lancement du cycle collège (6ème à 3ème)."
+    },
+    {
+      "year": "2014",
+      "title": "Lycée et premières séries",
+      "description": "Création du lycée avec les séries A, C et D."
+    },
+    {
+      "year": "2019",
+      "title": "Modernisation",
+      "description": "Inauguration des laboratoires, de la bibliothèque et de la salle informatique."
+    },
+    {
+      "year": "2024",
+      "title": "20 ans d'excellence",
+      "description": "Célébration des 20 ans et lancement des séries L et OSE."
+    }
+  ],
+  "mission": "Former des citoyens compétents, responsables et ouverts sur le monde, grâce à un enseignement de qualité et un suivi individualisé du primaire au lycée.",
+  "vision": "Être une référence parmi les écoles privées d'Antananarivo, reconnue pour l'excellence académique, le bien-être des élèves et le partenariat avec les familles.",
+  "values": [
+    {
+      "title": "Discipline",
+      "description": "Un cadre clair qui favorise le respect et la concentration."
+    },
+    {
+      "title": "Excellence",
+      "description": "Viser le meilleur dans chaque parcours scolaire."
+    },
+    {
+      "title": "Respect",
+      "description": "Bienveillance envers soi, les autres et l'environnement."
+    },
+    {
+      "title": "Innovation",
+      "description": "Pédagogie active et outils numériques au service des apprentissages."
+    },
+    {
+      "title": "Responsabilité",
+      "description": "Former des élèves autonomes et engagés dans la société."
+    }
+  ]
+};
+export const seedWhyChoose: any[] = [
+  {
+    "id": "why-001",
+    "title": "Enseignants qualifiés",
+    "description": "Une équipe pédagogique expérimentée, formée et passionnée par la réussite des élèves.",
+    "icon": "GraduationCap"
+  },
+  {
+    "id": "why-002",
+    "title": "Excellents résultats",
+    "description": "Un taux de réussite remarquable aux examens officiels, année après année.",
+    "icon": "Trophy"
+  },
+  {
+    "id": "why-003",
+    "title": "Suivi personnalisé",
+    "description": "Un accompagnement individualisé pour chaque élève, en lien étroit avec les familles.",
+    "icon": "HeartHandshake"
+  },
+  {
+    "id": "why-004",
+    "title": "Activités extrascolaires",
+    "description": "Clubs, sport, culture et projets pour épanouir les talents hors de la salle de classe.",
+    "icon": "Sparkles"
+  },
+  {
+    "id": "why-005",
+    "title": "Environnement sécurisé",
+    "description": "Un campus surveillé et un cadre bienveillant pour apprendre en toute sérénité.",
+    "icon": "Shield"
+  },
+  {
+    "id": "why-006",
+    "title": "Infrastructures modernes",
+    "description": "Salles équipées, laboratoires, bibliothèque et espaces sportifs de qualité.",
+    "icon": "Building2"
+  }
+];
+export const seedLevels: any[] = [
+  {
+    "id": "level-primaire",
+    "slug": "primaire",
+    "name": "Primaire",
+    "shortName": "Primaire",
+    "icon": "BookOpen",
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    "summary": "De la CP au CM2, un enseignement fondamental pour poser des bases solides.",
+    "description": "Le cycle primaire de l'École Privée EduFlow accueille les élèves de 6 à 11 ans. Nous privilégions l'apprentissage actif, la lecture, le calcul et l'éveil scientifique dans un climat bienveillant.",
+    "classes": [
+      {
+        "code": "CP",
+        "name": "Cours Préparatoire",
+        "age": "6–7 ans"
+      },
+      {
+        "code": "CE1",
+        "name": "Cours Élémentaire 1",
+        "age": "7–8 ans"
+      },
+      {
+        "code": "CE2",
+        "name": "Cours Élémentaire 2",
+        "age": "8–9 ans"
+      },
+      {
+        "code": "CM1",
+        "name": "Cours Moyen 1",
+        "age": "9–10 ans"
+      },
+      {
+        "code": "CM2",
+        "name": "Cours Moyen 2",
+        "age": "10–11 ans"
+      }
+    ],
+    "highlights": [
+      "Apprentissage de la lecture et de l'écriture",
+      "Mathématiques concrètes et ludiques",
+      "Éveil aux sciences et à l'environnement",
+      "Éducation civique et vivre-ensemble"
+    ]
+  },
+  {
+    "id": "level-college",
+    "slug": "college",
+    "name": "Collège",
+    "shortName": "Collège",
+    "icon": "School",
+    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+    "summary": "De la 6ème à la 3ème, une formation complète pour préparer le brevet et le lycée.",
+    "description": "Au collège, nos élèves approfondissent les disciplines fondamentales, développent leur autonomie et se préparent aux examens nationaux dans un cadre structuré et stimulant.",
+    "classes": [
+      {
+        "code": "6ème",
+        "name": "Sixième",
+        "age": "11–12 ans"
+      },
+      {
+        "code": "5ème",
+        "name": "Cinquième",
+        "age": "12–13 ans"
+      },
+      {
+        "code": "4ème",
+        "name": "Quatrième",
+        "age": "13–14 ans"
+      },
+      {
+        "code": "3ème",
+        "name": "Troisième",
+        "age": "14–15 ans"
+      }
+    ],
+    "highlights": [
+      "Programme national enrichi",
+      "Orientation progressive",
+      "Préparation au BEPC",
+      "Projets interdisciplinaires"
+    ]
+  },
+  {
+    "id": "level-lycee",
+    "slug": "lycee",
+    "name": "Lycée",
+    "shortName": "Lycée",
+    "icon": "GraduationCap",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "summary": "Des séries adaptées aux ambitions de chaque élève pour réussir le baccalauréat.",
+    "description": "Le lycée EduFlow propose plusieurs séries pour permettre à chaque élève de construire un parcours cohérent avec ses forces et ses projets d'études supérieures.",
+    "classes": [
+      {
+        "code": "2nde",
+        "name": "Seconde",
+        "age": "15–16 ans"
+      },
+      {
+        "code": "1ère",
+        "name": "Première",
+        "age": "16–17 ans"
+      },
+      {
+        "code": "Terminale",
+        "name": "Terminale",
+        "age": "17–18 ans"
+      }
+    ],
+    "highlights": [
+      "Séries A, C, D, L et OSE",
+      "Préparation intensive au bac",
+      "Orientation universitaire",
+      "Encadrement personnalisé"
+    ]
+  }
+];
+export const seedSeries: any[] = [
+  {
+    "id": "serie-a",
+    "slug": "a",
+    "code": "A",
+    "name": "Série A",
+    "subtitle": "Lettres et sciences humaines",
+    "image": "https://images.unsplash.com/photo-1456513080800-b6bbe0bb4ed1?auto=format&fit=crop&w=800&q=80",
+    "objectives": "Former des élèves à l'analyse littéraire, à l'expression écrite et orale, et à la compréhension des enjeux sociaux et culturels.",
+    "mainSubjects": [
+      "Français",
+      "Histoire-Géographie",
+      "Philosophie",
+      "Langues vivantes",
+      "Éducation civique"
+    ],
+    "outlets": [
+      "Lettres",
+      "Droit",
+      "Sciences politiques",
+      "Journalisme",
+      "Enseignement"
+    ],
+    "recommendedProfile": "Élèves à l'aise à l'écrit, curieux de culture, d'histoire et de langues."
+  },
+  {
+    "id": "serie-c",
+    "slug": "c",
+    "code": "C",
+    "name": "Série C",
+    "subtitle": "Mathématiques et sciences physiques",
+    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    "objectives": "Développer un raisonnement scientifique rigoureux et une maîtrise approfondie des mathématiques et de la physique.",
+    "mainSubjects": [
+      "Mathématiques",
+      "Physique",
+      "Chimie",
+      "Sciences de l'ingénieur",
+      "Informatique"
+    ],
+    "outlets": [
+      "Écoles d'ingénieurs",
+      "Classes préparatoires",
+      "Sciences exactes",
+      "Informatique"
+    ],
+    "recommendedProfile": "Élèves excellents en maths et physique, motivés par les défis scientifiques."
+  },
+  {
+    "id": "serie-d",
+    "slug": "d",
+    "code": "D",
+    "name": "Série D",
+    "subtitle": "Sciences de la vie et de la Terre",
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+    "objectives": "Préparer aux études médicales, biologiques et environnementales avec un socle scientifique solide.",
+    "mainSubjects": [
+      "SVT",
+      "Physique-Chimie",
+      "Mathématiques",
+      "Français",
+      "Anglais"
+    ],
+    "outlets": [
+      "Médecine",
+      "Pharmacie",
+      "Agronomie",
+      "Biologie",
+      "Environnement"
+    ],
+    "recommendedProfile": "Élèves intéressés par le vivant, la santé et les sciences expérimentales."
+  },
+  {
+    "id": "serie-l",
+    "slug": "l",
+    "code": "L",
+    "name": "Série L",
+    "subtitle": "Langues et littérature",
+    "image": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80",
+    "objectives": "Renforcer les compétences linguistiques et littéraires pour les études en langues, communication et culture.",
+    "mainSubjects": [
+      "Français",
+      "Anglais",
+      "Langue vivante 2",
+      "Littérature",
+      "Philosophie"
+    ],
+    "outlets": [
+      "Langues étrangères",
+      "Traduction",
+      "Communication",
+      "Tourisme",
+      "Relations internationales"
+    ],
+    "recommendedProfile": "Élèves passionnés par les langues, la lecture et la communication."
+  },
+  {
+    "id": "serie-ose",
+    "slug": "ose",
+    "code": "OSE",
+    "name": "Série OSE",
+    "subtitle": "Organisation et sciences économiques",
+    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    "objectives": "Initier à l'économie, à la gestion et à l'organisation des entreprises pour les filières tertiaires.",
+    "mainSubjects": [
+      "Économie",
+      "Gestion",
+      "Mathématiques appliquées",
+      "Droit",
+      "Informatique de gestion"
+    ],
+    "outlets": [
+      "Gestion",
+      "Comptabilité",
+      "Commerce",
+      "Banque",
+      "Administration"
+    ],
+    "recommendedProfile": "Élèves attirés par l'entreprise, l'économie et l'organisation."
+  }
+];
+export const seedEvents: any[] = [
+  {
+    "id": "evt-001",
+    "title": "Rentrée scolaire 2026–2027",
+    "date": "2026-09-07",
+    "time": "07h30",
+    "location": "Campus principal",
+    "description": "Accueil des élèves et remise des emplois du temps."
+  },
+  {
+    "id": "evt-002",
+    "title": "Journée sportive interclasses",
+    "date": "2026-10-18",
+    "time": "08h00",
+    "location": "Terrain de sport",
+    "description": "Compétitions athlétiques et esprit d'équipe."
+  },
+  {
+    "id": "evt-003",
+    "title": "Réunion des parents — 1er trimestre",
+    "date": "2026-11-08",
+    "time": "14h00",
+    "location": "Amphithéâtre",
+    "description": "Bilan pédagogique et échanges avec les enseignants."
+  },
+  {
+    "id": "evt-004",
+    "title": "Examens blancs — Terminale",
+    "date": "2026-12-02",
+    "time": "07h30",
+    "location": "Salles d'examen",
+    "description": "Simulation des épreuves du baccalauréat."
+  },
+  {
+    "id": "evt-005",
+    "title": "Journée portes ouvertes",
+    "date": "2027-03-15",
+    "time": "09h00",
+    "location": "Ensemble du campus",
+    "description": "Visite des classes, laboratoires et rencontre avec l'équipe."
+  }
+];
+export const seedInfrastructures: any[] = [
+  {
+    "id": "infra-001",
+    "name": "Bibliothèque",
+    "description": "Plus de 8 000 ouvrages, espaces de lecture et accès numérique.",
+    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "infra-002",
+    "name": "Laboratoire",
+    "description": "Laboratoires de sciences équipés pour les travaux pratiques.",
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "infra-003",
+    "name": "Salle informatique",
+    "description": "40 postes modernisés pour l'initiation au numérique.",
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "infra-004",
+    "name": "Terrain de sport",
+    "description": "Terrain multisports et espaces pour l'éducation physique.",
+    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "infra-005",
+    "name": "Salle de classe",
+    "description": "Salles lumineuses, climatisées et adaptées au travail en groupe.",
+    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "infra-006",
+    "name": "Cantine",
+    "description": "Restauration équilibrée préparée sur place chaque jour.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+  }
+];
+export const seedAdministration: any[] = [
+  {
+    "id": "admin-001",
+    "name": "Dr. Ravelo Hasina",
+    "role": "Directrice",
+    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "email": "direction@eduflow.mg"
+  },
+  {
+    "id": "admin-002",
+    "name": "Prof. Andry Martin",
+    "role": "Proviseur",
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "email": "proviseur@eduflow.mg"
+  },
+  {
+    "id": "admin-003",
+    "name": "Mme. Mialy Bernard",
+    "role": "Censeur",
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "email": "censeur@eduflow.mg"
+  },
+  {
+    "id": "admin-004",
+    "name": "M. Hery Rakoto",
+    "role": "Surveillant général",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "email": "vie-scolaire@eduflow.mg"
+  },
+  {
+    "id": "admin-005",
+    "name": "Mme. Fanja Moreau",
+    "role": "Comptable",
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "email": "comptabilite@eduflow.mg"
+  }
+];
+export const seedPartners: any[] = [
+  {
+    "id": "part-001",
+    "name": "Ministère de l'Éducation Nationale",
+    "logo": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=200&q=80",
+    "description": "Partenaire institutionnel pour les programmes officiels."
+  },
+  {
+    "id": "part-002",
+    "name": "Université d'Antananarivo",
+    "logo": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=200&q=80",
+    "description": "Orientation et passerelles vers l'enseignement supérieur."
+  },
+  {
+    "id": "part-003",
+    "name": "Alliance Française",
+    "logo": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=80",
+    "description": "Certification linguistique et échanges culturels."
+  },
+  {
+    "id": "part-004",
+    "name": "Fondation Éducation MG",
+    "logo": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=200&q=80",
+    "description": "Bourses d'excellence pour les meilleurs élèves."
+  }
+];
+export const seedOrgChart: any = {
+  "nodes": [
+    {
+      "id": "dir",
+      "label": "Directrice",
+      "name": "Dr. Ravelo Hasina",
+      "level": 0
+    },
+    {
+      "id": "prov",
+      "label": "Proviseur",
+      "name": "Prof. Andry Martin",
+      "level": 1,
+      "parent": "dir"
+    },
+    {
+      "id": "cens",
+      "label": "Censeur",
+      "name": "Mme. Mialy Bernard",
+      "level": 1,
+      "parent": "dir"
+    },
+    {
+      "id": "sg",
+      "label": "Surveillant général",
+      "name": "M. Hery Rakoto",
+      "level": 2,
+      "parent": "cens"
+    },
+    {
+      "id": "compt",
+      "label": "Comptable",
+      "name": "Mme. Fanja Moreau",
+      "level": 2,
+      "parent": "dir"
+    },
+    {
+      "id": "pedago",
+      "label": "Équipe pédagogique",
+      "name": "Enseignants",
+      "level": 2,
+      "parent": "prov"
+    }
+  ]
+};
+export const seedAdmissions: any = {
+  "title": "Inscriptions 2026–2027",
+  "subtitle": "Les inscriptions sont ouvertes pour tous les cycles.",
+  "status": "ouvertes",
+  "conditions": [
+    "Âge correspondant au niveau demandé",
+    "Dossier complet remis avant la date limite",
+    "Entretien et/ou test d'admission selon le niveau",
+    "Validation par la direction pédagogique"
+  ],
+  "documents": [
+    "Acte de naissance (copie)",
+    "Bulletins scolaires des 2 dernières années",
+    "Certificat de radiation (si changement d'établissement)",
+    "4 photos d'identité récentes",
+    "Photocopie CIN du responsable légal",
+    "Carnet de vaccination à jour"
+  ],
+  "fees": [
+    {
+      "label": "Frais de dossier",
+      "amount": "50 000 Ar"
+    },
+    {
+      "label": "Frais d'inscription (annuel)",
+      "amount": "200 000 Ar"
+    },
+    {
+      "label": "Écolage mensuel — Primaire",
+      "amount": "180 000 Ar"
+    },
+    {
+      "label": "Écolage mensuel — Collège",
+      "amount": "220 000 Ar"
+    },
+    {
+      "label": "Écolage mensuel — Lycée",
+      "amount": "250 000 Ar"
+    }
+  ],
+  "calendar": [
+    {
+      "label": "Ouverture des inscriptions",
+      "date": "2026-03-01"
+    },
+    {
+      "label": "Tests d'admission",
+      "date": "2026-05-15"
+    },
+    {
+      "label": "Résultats d'admission",
+      "date": "2026-06-01"
+    },
+    {
+      "label": "Date limite d'inscription",
+      "date": "2026-08-15"
+    },
+    {
+      "label": "Rentrée scolaire",
+      "date": "2026-09-07"
+    }
+  ],
+  "downloadFormUrl": "/docs/fiche-inscription.pdf",
+  "contactNote": "Pour toute question, contactez le secrétariat au +261 20 22 123 45."
+};
+export const seedSchoolLife: any = {
+  "intro": "La vie scolaire à l'École Privée EduFlow favorise l'épanouissement, la discipline et l'esprit de communauté.",
+  "sections": [
+    {
+      "id": "discipline",
+      "title": "Discipline",
+      "description": "Un règlement clair, appliqué avec bienveillance, pour garantir le respect et la concentration.",
+      "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "clubs",
+      "title": "Clubs",
+      "description": "Robotique, théâtre, journal, écologie, débat… 15 clubs pour développer les passions.",
+      "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "culture",
+      "title": "Activités culturelles",
+      "description": "Semaine culturelle, spectacles et sorties pour célébrer le patrimoine malgache et le monde.",
+      "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "sport",
+      "title": "Sport",
+      "description": "Basket, football, athlétisme et tournois interscolaires pour un corps et un esprit sains.",
+      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "biblio",
+      "title": "Bibliothèque",
+      "description": "Espace calme, ressources documentaires et accompagnement à la lecture.",
+      "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "cantine",
+      "title": "Cantine",
+      "description": "Repas équilibrés préparés sur place, menus adaptés et hygiène rigoureuse.",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "transport",
+      "title": "Transport scolaire",
+      "description": "Navettes depuis plusieurs quartiers d'Antananarivo (sur inscription).",
+      "image": "https://images.unsplash.com/photo-1544620341-65bbaa1b3c8e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "infirmiere",
+      "title": "Infirmerie",
+      "description": "Infirmière présente en journée pour les premiers soins et le suivi santé.",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+    }
+  ]
+};
+export const seedResults: any = {
+  "intro": "Nos résultats témoignent de l'engagement des élèves et de l'équipe pédagogique.",
+  "examResults": [
+    {
+      "year": "2025",
+      "exam": "BEPC",
+      "rate": "97 %",
+      "mentions": "62 % de mentions"
+    },
+    {
+      "year": "2025",
+      "exam": "Baccalauréat",
+      "rate": "98 %",
+      "mentions": "71 % de mentions"
+    },
+    {
+      "year": "2024",
+      "exam": "BEPC",
+      "rate": "95 %",
+      "mentions": "58 % de mentions"
+    },
+    {
+      "year": "2024",
+      "exam": "Baccalauréat",
+      "rate": "96 %",
+      "mentions": "68 % de mentions"
+    }
+  ],
+  "admitted": [
+    {
+      "name": "Mialy Razafy",
+      "destination": "Université d'Antananarivo — Médecine",
+      "serie": "D"
+    },
+    {
+      "name": "Tojo Ramanantsoa",
+      "destination": "Institut Supérieur de Technologie",
+      "serie": "C"
+    },
+    {
+      "name": "Léa Dupont",
+      "destination": "Alliance Française — Prépa Lettres",
+      "serie": "A"
+    },
+    {
+      "name": "Hery Andriana",
+      "destination": "École de Commerce Tana",
+      "serie": "OSE"
+    }
+  ],
+  "distinctions": [
+    {
+      "title": "3 médailles d'or — Olympiades de mathématiques",
+      "year": "2026"
+    },
+    {
+      "title": "1ère place — Tournoi interscolaire de basket",
+      "year": "2025"
+    },
+    {
+      "title": "Prix d'excellence pédagogique — Région Analamanga",
+      "year": "2025"
+    }
+  ]
+};
+export const seedCalendar: any = {
+  "year": "2026–2027",
+  "events": [
+    {
+      "id": "cal-001",
+      "title": "Rentrée scolaire",
+      "date": "2026-09-07",
+      "type": "rentree",
+      "description": "Début des cours pour tous les cycles."
+    },
+    {
+      "id": "cal-002",
+      "title": "Vacances de la Toussaint",
+      "date": "2026-10-26",
+      "endDate": "2026-11-02",
+      "type": "vacances",
+      "description": "Interruption des cours."
+    },
+    {
+      "id": "cal-003",
+      "title": "Réunion parents — Trimestre 1",
+      "date": "2026-11-08",
+      "type": "reunion",
+      "description": "Remise des bulletins et échanges."
+    },
+    {
+      "id": "cal-004",
+      "title": "Vacances de Noël",
+      "date": "2026-12-21",
+      "endDate": "2027-01-05",
+      "type": "vacances",
+      "description": "Fermeture de l'établissement."
+    },
+    {
+      "id": "cal-005",
+      "title": "Examens blancs Terminale",
+      "date": "2027-02-09",
+      "endDate": "2027-02-13",
+      "type": "examens",
+      "description": "Simulation des épreuves du bac."
+    },
+    {
+      "id": "cal-006",
+      "title": "Vacances de Pâques",
+      "date": "2027-04-05",
+      "endDate": "2027-04-19",
+      "type": "vacances",
+      "description": "Interruption des cours."
+    },
+    {
+      "id": "cal-007",
+      "title": "Jour férié — Fête de l'Indépendance",
+      "date": "2027-06-26",
+      "type": "ferie",
+      "description": "Établissement fermé."
+    },
+    {
+      "id": "cal-008",
+      "title": "Examens officiels",
+      "date": "2027-06-15",
+      "endDate": "2027-07-05",
+      "type": "examens",
+      "description": "BEPC et Baccalauréat."
+    },
+    {
+      "id": "cal-009",
+      "title": "Fin de l'année scolaire",
+      "date": "2027-07-10",
+      "type": "rentree",
+      "description": "Remise des bulletins et cérémonie de clôture."
+    }
+  ]
+};
+export const seedFaq: any[] = [
+  {
+    "id": "faq-001",
+    "question": "Comment inscrire mon enfant ?",
+    "answer": "Déposez un dossier complet au secrétariat ou téléchargez la fiche d'inscription depuis la page Inscriptions. Un test et/ou un entretien pourra être organisé selon le niveau."
+  },
+  {
+    "id": "faq-002",
+    "question": "Quels sont les frais de scolarité ?",
+    "answer": "Les frais comprennent un dossier, une inscription annuelle et un écolage mensuel selon le cycle (primaire, collège ou lycée). Le détail est disponible sur la page Inscriptions."
+  },
+  {
+    "id": "faq-003",
+    "question": "À partir de quel âge mon enfant peut-il être inscrit ?",
+    "answer": "Le primaire accueille les élèves à partir de 6 ans (CP). Les collégiens et lycéens sont admis selon leur âge et leur parcours scolaire antérieur."
+  },
+  {
+    "id": "faq-004",
+    "question": "Quels documents fournir ?",
+    "answer": "Acte de naissance, bulletins des 2 dernières années, photos d'identité, CIN du responsable légal, carnet de vaccination, et certificat de radiation le cas échéant."
+  },
+  {
+    "id": "faq-005",
+    "question": "Y a-t-il un service de transport scolaire ?",
+    "answer": "Oui, des navettes desservent plusieurs quartiers d'Antananarivo. L'inscription au transport se fait séparément auprès du secrétariat."
+  },
+  {
+    "id": "faq-006",
+    "question": "Comment suivre la scolarité de mon enfant ?",
+    "answer": "Les parents sont reçus lors des réunions trimestrielles. Un portail parent (Espace numérique) est en cours de déploiement pour le suivi des notes et absences."
+  },
+  {
+    "id": "faq-007",
+    "question": "Quelles séries sont proposées au lycée ?",
+    "answer": "Nous proposons les séries A, C, D, L et OSE, adaptées aux différents profils et projets d'études."
+  },
+  {
+    "id": "faq-008",
+    "question": "L'école propose-t-elle une cantine ?",
+    "answer": "Oui, une cantine propose des repas équilibrés préparés sur place. L'abonnement est optionnel."
+  }
+];
+export const seedDownloads: any[] = [
+  {
+    "id": "dl-001",
+    "title": "Règlement intérieur",
+    "description": "Règles de vie et de discipline de l'établissement.",
+    "fileName": "reglement-interieur.pdf",
+    "url": "/docs/reglement-interieur.pdf",
+    "category": "Règlement"
+  },
+  {
+    "id": "dl-002",
+    "title": "Calendrier scolaire 2026–2027",
+    "description": "Dates de rentrée, vacances et examens.",
+    "fileName": "calendrier-2026-2027.pdf",
+    "url": "/docs/calendrier-2026-2027.pdf",
+    "category": "Calendrier"
+  },
+  {
+    "id": "dl-003",
+    "title": "Brochure de présentation",
+    "description": "Présentation de l'école, des cycles et des infrastructures.",
+    "fileName": "brochure-eduflow.pdf",
+    "url": "/docs/brochure-eduflow.pdf",
+    "category": "Communication"
+  },
+  {
+    "id": "dl-004",
+    "title": "Fiche d'inscription",
+    "description": "Formulaire à remplir pour candidater.",
+    "fileName": "fiche-inscription.pdf",
+    "url": "/docs/fiche-inscription.pdf",
+    "category": "Inscription"
+  },
+  {
+    "id": "dl-005",
+    "title": "Liste des fournitures — Primaire",
+    "description": "Matériel scolaire demandé pour le cycle primaire.",
+    "fileName": "fournitures-primaire.pdf",
+    "url": "/docs/fournitures-primaire.pdf",
+    "category": "Fournitures"
+  },
+  {
+    "id": "dl-006",
+    "title": "Liste des fournitures — Collège & Lycée",
+    "description": "Matériel scolaire demandé pour le secondaire.",
+    "fileName": "fournitures-secondaire.pdf",
+    "url": "/docs/fournitures-secondaire.pdf",
+    "category": "Fournitures"
+  }
+];
+export const seedTestimonials: any[] = [
+  {
+    "id": "tst-001",
+    "name": "Voahirana R.",
+    "role": "Parent d'élève",
+    "type": "parent",
+    "content": "L'école accompagne vraiment mon fils. Les enseignants sont à l'écoute et la communication avec les parents est excellente.",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "tst-002",
+    "name": "Tojo M.",
+    "role": "Élève — Terminale C",
+    "type": "eleve",
+    "content": "Les cours sont stimulants et les professeurs nous préparent sérieusement au bac. Je me sens prêt pour mes études.",
+    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": "tst-003",
+    "name": "Mialy Andriana",
+    "role": "Ancienne élève — Médecine",
+    "type": "ancien",
+    "content": "Grâce à EduFlow, j'ai obtenu mon bac avec mention et intégré la faculté de médecine. Une école qui marque pour la vie.",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+  }
+];
+export const seedGallery: any[] = [
+  {
+    "id": "gal-001",
+    "title": "Cour de récréation",
+    "category": "vie-scolaire",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-002",
+    "title": "Travail en classe",
+    "category": "vie-scolaire",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-003",
+    "title": "Match de basket",
+    "category": "sport",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-004",
+    "title": "Athlétisme",
+    "category": "sport",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1517649763962-0c623066027b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-005",
+    "title": "Remise des diplômes",
+    "category": "ceremonies",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-006",
+    "title": "Cérémonie de rentrée",
+    "category": "ceremonies",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-007",
+    "title": "Sortie au Parc Tsarasaotra",
+    "category": "excursions",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-008",
+    "title": "Visite musée",
+    "category": "excursions",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-009",
+    "title": "Club robotique",
+    "category": "clubs",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-010",
+    "title": "Club théâtre",
+    "category": "clubs",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-011",
+    "title": "Diplômés 2025",
+    "category": "remise-des-diplomes",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-012",
+    "title": "Semaine culturelle malgache",
+    "category": "journees-culturelles",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "gal-013",
+    "title": "Présentation du campus (vidéo)",
+    "category": "vie-scolaire",
+    "type": "video",
+    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "gal-014",
+    "title": "Journée sportive (vidéo)",
+    "category": "sport",
+    "type": "video",
+    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "gal-015",
+    "title": "Laboratoire de sciences",
+    "category": "vie-scolaire",
+    "type": "image",
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+  }
+];
+export const seedTeam: any[] = [
+  {
+    "id": "team-001",
+    "name": "Jean Rakoto",
+    "role": "Enseignant de Mathématiques",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "bio": "15 ans d'expérience au lycée, passionné par l'accompagnement des séries C et D."
+  },
+  {
+    "id": "team-002",
+    "name": "Sophie Martin",
+    "role": "Enseignante de Français",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "bio": "Spécialiste de littérature et d'expression écrite au collège et lycée."
+  },
+  {
+    "id": "team-003",
+    "name": "Andry Razafy",
+    "role": "Enseignant de SVT",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Responsable du laboratoire de sciences et des projets écologiques."
+  },
+  {
+    "id": "team-004",
+    "name": "Claire Moreau",
+    "role": "Enseignante d'Anglais",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Prépare les élèves aux certifications linguistiques internationales."
+  },
+  {
+    "id": "team-005",
+    "name": "Hery Dupont",
+    "role": "Enseignant d'Histoire-Géo",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "bio": "Passionné par l'histoire de Madagascar et l'éducation civique."
+  },
+  {
+    "id": "team-006",
+    "name": "Nomena Ravelo",
+    "role": "Enseignante Primaire",
+    "department": "enseignants",
+    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "bio": "Spécialisée dans l'apprentissage de la lecture au CP et CE1."
+  }
+];
+export const seedPublicStats: any = {
+  "students": 850,
+  "teachers": 55,
+  "rooms": 25,
+  "successRate": 98,
+  "clubs": 15,
+  "labs": 12
+};
+export const seedFormations: any[] = [
+  {
+    "id": "form-001",
+    "name": "Informatique",
+    "description": "Développement web, bases de données et réseaux. Préparez-vous aux métiers du numérique.",
+    "duration": "3 ans",
+    "level": "Bac+3",
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80",
+    "icon": "Code"
+  },
+  {
+    "id": "form-002",
+    "name": "Gestion",
+    "description": "Management, ressources humaines et pilotage de projets d'entreprise.",
+    "duration": "2 ans",
+    "level": "Bac+2",
+    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+    "icon": "Briefcase"
+  },
+  {
+    "id": "form-003",
+    "name": "Marketing",
+    "description": "Marketing digital, communication et stratégies commerciales.",
+    "duration": "2 ans",
+    "level": "Bac+2",
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "icon": "Megaphone"
+  },
+  {
+    "id": "form-004",
+    "name": "Comptabilité",
+    "description": "Comptabilité générale, fiscalité et contrôle de gestion.",
+    "duration": "2 ans",
+    "level": "Bac+2",
+    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
+    "icon": "Calculator"
+  },
+  {
+    "id": "form-005",
+    "name": "Langues",
+    "description": "Anglais, français professionnel et initiation au malgache académique.",
+    "duration": "1 an",
+    "level": "Certification",
+    "image": "https://images.unsplash.com/photo-1456513080800-b6bbe0bb4ed1?auto=format&fit=crop&w=600&q=80",
+    "icon": "Languages"
+  }
+];
