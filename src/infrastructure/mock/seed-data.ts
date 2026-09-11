@@ -192,7 +192,7 @@ export const seedUsers: UserRecord[] = [
     "firstName": "Marie",
     "lastName": "Andriana",
     "name": "Marie Andriana",
-    "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-3.jpg",
     "phone": "+261 34 11 222 33",
     "teacherId": null
   },
@@ -204,7 +204,7 @@ export const seedUsers: UserRecord[] = [
     "firstName": "Jean",
     "lastName": "Rakoto",
     "name": "Jean Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-4.jpg",
     "phone": "+261 34 22 333 44",
     "teacherId": "tch-001"
   },
@@ -216,7 +216,7 @@ export const seedUsers: UserRecord[] = [
     "firstName": "Admin",
     "lastName": "EduFlow",
     "name": "Admin EduFlow",
-    "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-teacher-1.jpg",
     "phone": "+261 34 00 111 22",
     "teacherId": null
   },
@@ -228,7 +228,7 @@ export const seedUsers: UserRecord[] = [
     "firstName": "Soa",
     "lastName": "Rakoto",
     "name": "Soa Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-parent-1.jpg",
     "phone": "+261 34 55 666 77",
     "teacherId": null,
     "studentIds": [
@@ -244,7 +244,7 @@ export const seedUsers: UserRecord[] = [
     "firstName": "Hery",
     "lastName": "Rakoto",
     "name": "Hery Rakoto",
-    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "avatar": "/images/avatar-student-1.jpg",
     "phone": "+261 34 67 131 69",
     "teacherId": null,
     "studentId": "stu-001"
@@ -260,7 +260,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 67 131 69",
     "email": "hery.rakoto0@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2005-01-01",
     "address": "10 Rue de l'Indépendance, Antananarivo",
@@ -275,7 +275,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 80 870 40",
     "email": "voahirana.razafy1@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2006-02-02",
     "address": "11 Rue de l'Indépendance, Toamasina",
@@ -290,7 +290,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 84 410 78",
     "email": "rija.andriana2@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "actif",
     "birthDate": "2007-03-03",
     "address": "12 Rue de l'Indépendance, Fianarantsoa",
@@ -305,7 +305,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 59 155 73",
     "email": "marie.ramanantsoa3@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2008-04-04",
     "address": "13 Rue de l'Indépendance, Antsirabe",
@@ -320,7 +320,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 17 128 30",
     "email": "jean.ravelo4@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "inactif",
     "birthDate": "2009-05-05",
     "address": "14 Rue de l'Indépendance, Mahajanga",
@@ -335,7 +335,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 52 245 03",
     "email": "emma.dupont5@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "diplômé",
     "birthDate": "2010-06-06",
     "address": "15 Rue de l'Indépendance, Toliara",
@@ -350,7 +350,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 59 398 98",
     "email": "lucas.martin6@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2011-07-07",
     "address": "16 Rue de l'Indépendance, Diego-Suarez",
@@ -365,7 +365,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 85 399 79",
     "email": "claire.rasolofo7@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2012-08-08",
     "address": "17 Rue de l'Indépendance, Antananarivo",
@@ -380,7 +380,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 63 098 02",
     "email": "paul.randriam8@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2005-09-09",
     "address": "18 Rue de l'Indépendance, Toamasina",
@@ -395,7 +395,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 35 291 46",
     "email": "hasina.rajaonarison9@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2006-10-10",
     "address": "19 Rue de l'Indépendance, Fianarantsoa",
@@ -410,7 +410,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 67 226 74",
     "email": "kevin.bernard10@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "inactif",
     "birthDate": "2007-11-11",
     "address": "20 Rue de l'Indépendance, Antsirabe",
@@ -425,7 +425,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 35 803 88",
     "email": "aina.moreau11@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "diplômé",
     "birthDate": "2008-12-12",
     "address": "21 Rue de l'Indépendance, Mahajanga",
@@ -440,7 +440,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 29 328 00",
     "email": "faly.rakotomalala12@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "actif",
     "birthDate": "2009-01-13",
     "address": "22 Rue de l'Indépendance, Toliara",
@@ -455,7 +455,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 21 208 50",
     "email": "rova.andriamampianina13@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2010-02-14",
     "address": "23 Rue de l'Indépendance, Diego-Suarez",
@@ -470,7 +470,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 35 016 02",
     "email": "eric.ratsimba14@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2011-03-15",
     "address": "24 Rue de l'Indépendance, Antananarivo",
@@ -485,7 +485,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 95 133 78",
     "email": "mialy.rakoto15@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2012-04-16",
     "address": "25 Rue de l'Indépendance, Toamasina",
@@ -500,7 +500,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 98 300 35",
     "email": "tojo.razafy16@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "inactif",
     "birthDate": "2005-05-17",
     "address": "26 Rue de l'Indépendance, Fianarantsoa",
@@ -515,7 +515,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 63 208 39",
     "email": "sarobidy.andriana17@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "diplômé",
     "birthDate": "2006-06-18",
     "address": "27 Rue de l'Indépendance, Antsirabe",
@@ -530,7 +530,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 44 745 82",
     "email": "andry.ramanantsoa18@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "actif",
     "birthDate": "2007-07-19",
     "address": "28 Rue de l'Indépendance, Mahajanga",
@@ -545,7 +545,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 38 430 89",
     "email": "sophie.ravelo19@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2008-08-20",
     "address": "29 Rue de l'Indépendance, Toliara",
@@ -560,7 +560,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 70 579 54",
     "email": "marc.dupont20@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "actif",
     "birthDate": "2009-09-21",
     "address": "30 Rue de l'Indépendance, Diego-Suarez",
@@ -575,7 +575,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 56 356 95",
     "email": "julie.martin21@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2010-10-22",
     "address": "31 Rue de l'Indépendance, Antananarivo",
@@ -590,7 +590,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 81 574 14",
     "email": "thomas.rasolofo22@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "inactif",
     "birthDate": "2011-11-23",
     "address": "32 Rue de l'Indépendance, Toamasina",
@@ -605,7 +605,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 34 659 79",
     "email": "nomena.randriam23@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "diplômé",
     "birthDate": "2012-12-24",
     "address": "33 Rue de l'Indépendance, Fianarantsoa",
@@ -620,7 +620,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 56 041 95",
     "email": "david.rajaonarison24@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2005-01-25",
     "address": "34 Rue de l'Indépendance, Antsirabe",
@@ -635,7 +635,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 22 886 84",
     "email": "lala.bernard25@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2006-02-26",
     "address": "35 Rue de l'Indépendance, Mahajanga",
@@ -650,7 +650,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 97 247 56",
     "email": "nirina.moreau26@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "actif",
     "birthDate": "2007-03-27",
     "address": "36 Rue de l'Indépendance, Toliara",
@@ -665,7 +665,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 94 509 18",
     "email": "fanja.rakotomalala27@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2008-04-28",
     "address": "37 Rue de l'Indépendance, Diego-Suarez",
@@ -680,7 +680,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 19 348 28",
     "email": "mamy.andriamampianina28@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "inactif",
     "birthDate": "2009-05-01",
     "address": "38 Rue de l'Indépendance, Antananarivo",
@@ -695,7 +695,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 99 157 00",
     "email": "la.ratsimba29@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "diplômé",
     "birthDate": "2010-06-02",
     "address": "39 Rue de l'Indépendance, Toamasina",
@@ -710,7 +710,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 94 853 07",
     "email": "hery.rakoto30@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2011-07-03",
     "address": "40 Rue de l'Indépendance, Fianarantsoa",
@@ -725,7 +725,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 87 917 80",
     "email": "voahirana.razafy31@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2012-08-04",
     "address": "41 Rue de l'Indépendance, Antsirabe",
@@ -740,7 +740,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 12 191 10",
     "email": "rija.andriana32@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2005-09-05",
     "address": "42 Rue de l'Indépendance, Mahajanga",
@@ -755,7 +755,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 95 415 81",
     "email": "marie.ramanantsoa33@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2006-10-06",
     "address": "43 Rue de l'Indépendance, Toliara",
@@ -770,7 +770,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 88 198 70",
     "email": "jean.ravelo34@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "inactif",
     "birthDate": "2007-11-07",
     "address": "44 Rue de l'Indépendance, Diego-Suarez",
@@ -785,7 +785,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 49 382 43",
     "email": "emma.dupont35@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "diplômé",
     "birthDate": "2008-12-08",
     "address": "45 Rue de l'Indépendance, Antananarivo",
@@ -800,7 +800,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 28 649 87",
     "email": "lucas.martin36@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "actif",
     "birthDate": "2009-01-09",
     "address": "46 Rue de l'Indépendance, Toamasina",
@@ -815,7 +815,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 81 280 17",
     "email": "claire.rasolofo37@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2010-02-10",
     "address": "47 Rue de l'Indépendance, Fianarantsoa",
@@ -830,7 +830,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 95 449 95",
     "email": "paul.randriam38@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2011-03-11",
     "address": "48 Rue de l'Indépendance, Antsirabe",
@@ -845,7 +845,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 73 705 80",
     "email": "hasina.rajaonarison39@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2012-04-12",
     "address": "49 Rue de l'Indépendance, Mahajanga",
@@ -860,7 +860,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 67 783 32",
     "email": "kevin.bernard40@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "inactif",
     "birthDate": "2005-05-13",
     "address": "50 Rue de l'Indépendance, Toliara",
@@ -875,7 +875,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 81 094 52",
     "email": "aina.moreau41@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "diplômé",
     "birthDate": "2006-06-14",
     "address": "51 Rue de l'Indépendance, Diego-Suarez",
@@ -890,7 +890,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 70 888 52",
     "email": "faly.rakotomalala42@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-2.jpg",
     "status": "actif",
     "birthDate": "2007-07-15",
     "address": "52 Rue de l'Indépendance, Antananarivo",
@@ -905,7 +905,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-002",
     "phone": "+261 34 52 048 85",
     "email": "rova.andriamampianina43@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "actif",
     "birthDate": "2008-08-16",
     "address": "53 Rue de l'Indépendance, Toamasina",
@@ -920,7 +920,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-003",
     "phone": "+261 34 36 570 60",
     "email": "eric.ratsimba44@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "status": "actif",
     "birthDate": "2009-09-17",
     "address": "54 Rue de l'Indépendance, Fianarantsoa",
@@ -935,7 +935,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-004",
     "phone": "+261 34 76 041 90",
     "email": "mialy.rakoto45@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2010-10-18",
     "address": "55 Rue de l'Indépendance, Antsirabe",
@@ -950,7 +950,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-005",
     "phone": "+261 34 52 683 86",
     "email": "tojo.razafy46@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "inactif",
     "birthDate": "2011-11-19",
     "address": "56 Rue de l'Indépendance, Mahajanga",
@@ -965,7 +965,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-006",
     "phone": "+261 34 70 583 47",
     "email": "sarobidy.andriana47@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-3.jpg",
     "status": "diplômé",
     "birthDate": "2012-12-20",
     "address": "57 Rue de l'Indépendance, Toliara",
@@ -980,7 +980,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-007",
     "phone": "+261 34 68 604 09",
     "email": "andry.ramanantsoa48@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-student-1.jpg",
     "status": "actif",
     "birthDate": "2005-01-21",
     "address": "58 Rue de l'Indépendance, Diego-Suarez",
@@ -995,7 +995,7 @@ export const seedStudents: StudentRecord[] = [
     "classId": "cls-001",
     "phone": "+261 34 93 522 04",
     "email": "sophie.ravelo49@student.eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "status": "actif",
     "birthDate": "2006-02-22",
     "address": "59 Rue de l'Indépendance, Antananarivo",
@@ -1014,7 +1014,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-001",
       "subj-002"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -1029,7 +1029,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   },
@@ -1043,7 +1043,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2012-03-15"
   },
@@ -1058,7 +1058,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2013-04-15"
   },
@@ -1072,7 +1072,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2014-05-15"
   },
@@ -1087,7 +1087,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-006",
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2015-06-15"
   },
@@ -1101,7 +1101,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2016-07-15"
   },
@@ -1116,7 +1116,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-008",
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2017-08-15"
   },
@@ -1130,7 +1130,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2018-09-15"
   },
@@ -1145,7 +1145,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -1159,7 +1159,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   },
@@ -1174,7 +1174,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2012-03-15"
   },
@@ -1188,7 +1188,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2013-04-15"
   },
@@ -1203,7 +1203,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-006",
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2014-05-15"
   },
@@ -1217,7 +1217,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2015-06-15"
   },
@@ -1232,7 +1232,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-008",
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2016-07-15"
   },
@@ -1246,7 +1246,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-001"
     ],
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2017-08-15"
   },
@@ -1261,7 +1261,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-002",
       "subj-005"
     ],
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2018-09-15"
   },
@@ -1275,7 +1275,7 @@ export const seedTeachers: TeacherRecord[] = [
     "subjectIds": [
       "subj-003"
     ],
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2010-01-15"
   },
@@ -1290,7 +1290,7 @@ export const seedTeachers: TeacherRecord[] = [
       "subj-004",
       "subj-007"
     ],
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Enseignant(e) expérimenté(e) spécialisé(e) dans l'accompagnement des élèves.",
     "hireDate": "2011-02-15"
   }
@@ -4237,7 +4237,7 @@ export const seedParents: ParentRecord[] = [
     "gender": "F",
     "phone": "+261 34 15 953 11",
     "email": "parent@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "address": "10 Rue de l'Indépendance, Antananarivo",
     "occupation": "Commerçante",
     "studentIds": [
@@ -4252,7 +4252,7 @@ export const seedParents: ParentRecord[] = [
     "gender": "M",
     "phone": "+261 34 57 745 06",
     "email": "hasina.razafy@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "address": "11 Rue de l'Indépendance, Toamasina",
     "occupation": "Ingénieur",
     "studentIds": [
@@ -4267,7 +4267,7 @@ export const seedParents: ParentRecord[] = [
     "gender": "F",
     "phone": "+261 34 16 458 68",
     "email": "mialy.martin@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "address": "12 Rue de l'Indépendance, Fianarantsoa",
     "occupation": "Enseignante",
     "studentIds": [
@@ -4281,7 +4281,7 @@ export const seedParents: ParentRecord[] = [
     "gender": "M",
     "phone": "+261 34 27 257 14",
     "email": "tojo.andriana@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "address": "13 Rue de l'Indépendance, Antsirabe",
     "occupation": "Médecin",
     "studentIds": [
@@ -4296,7 +4296,7 @@ export const seedParents: ParentRecord[] = [
     "gender": "F",
     "phone": "+261 34 19 122 92",
     "email": "fanja.ravelo@eduflow.com",
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "address": "14 Rue de l'Indépendance, Mahajanga",
     "occupation": "Avocate",
     "studentIds": [
@@ -5776,7 +5776,7 @@ export const seedNews: NewsRecord[] = [
     "content": "L'École Privée EduFlow ouvre ses portes pour une nouvelle année riche en apprentissages.\n\nPrimaires, collégiens et lycéens ont été accueillis par l'équipe pédagogique dans un campus prêt à les accompagner vers la réussite.\n\nNous souhaitons à chaque famille une excellente année scolaire.",
     "category": "Actualités",
     "date": "2026-09-07",
-    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/hero-campus.jpg",
     "author": "Direction"
   },
   {
@@ -5787,7 +5787,7 @@ export const seedNews: NewsRecord[] = [
     "content": "98 % de réussite pour nos terminales, un record pour l'établissement.\n\nToutes les séries (A, C, D, L, OSE) ont affiché d'excellents résultats, avec une forte proportion de mentions.\n\nFélicitations à nos élèves et à leurs enseignants.",
     "category": "Résultats",
     "date": "2025-07-20",
-    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/about-hero.jpg",
     "author": "Proviseur"
   },
   {
@@ -5798,7 +5798,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Nos élèves brillent au concours national de mathématiques.\n\nTrois lycéens de la série C ont remporté des médailles d'or, confirmant la qualité de notre enseignement scientifique.",
     "category": "Concours",
     "date": "2026-03-15",
-    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-c.jpg",
     "author": "Département Sciences"
   },
   {
@@ -5809,7 +5809,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Venez découvrir nos cycles, laboratoires et équipes pédagogiques.\n\nVisites guidées, ateliers et entretiens avec la direction seront organisés toute la journée.",
     "category": "Événements",
     "date": "2026-03-01",
-    "image": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/about-hero.jpg",
     "author": "Communication"
   },
   {
@@ -5820,7 +5820,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Publication officielle des dates de vacances pour l'année 2026–2027.\n\nLes familles sont invitées à consulter le calendrier scolaire disponible en téléchargement.",
     "category": "Communiqués",
     "date": "2026-08-20",
-    "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/news-2.jpg",
     "author": "Secrétariat"
   },
   {
@@ -5831,7 +5831,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Les classes de CM2 et 6ème ont découvert la biodiversité locale.\n\nCette sortie s'inscrit dans notre programme d'éducation à l'environnement.",
     "category": "Sorties pédagogiques",
     "date": "2026-04-12",
-    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-1.jpg",
     "author": "Vie scolaire"
   },
   {
@@ -5842,7 +5842,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Danses, chants et expositions pour célébrer notre patrimoine.\n\nToute la communauté éducative a participé à cette semaine festive.",
     "category": "Événements",
     "date": "2026-05-10",
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-3.jpg",
     "author": "Clubs culturels"
   },
   {
@@ -5853,7 +5853,7 @@ export const seedNews: NewsRecord[] = [
     "content": "40 postes équipés pour renforcer l'enseignement numérique.\n\nTous les cycles bénéficieront de sessions d'initiation adaptées.",
     "category": "Actualités",
     "date": "2026-02-18",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-computer.jpg",
     "author": "Direction"
   },
   {
@@ -5864,7 +5864,7 @@ export const seedNews: NewsRecord[] = [
     "content": "L'équipe EduFlow remporte la finale régionale.\n\nBravo à nos sportifs et à leurs coachs pour cette belle performance.",
     "category": "Événements",
     "date": "2026-06-05",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-sport.jpg",
     "author": "EPS"
   },
   {
@@ -5875,7 +5875,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Les familles peuvent dès à présent constituer leur dossier d'admission.\n\nConsultez la page Inscriptions pour les conditions, documents et calendrier.",
     "category": "Communiqués",
     "date": "2026-03-01",
-    "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/gallery-2.jpg",
     "author": "Secrétariat"
   },
   {
@@ -5886,7 +5886,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Une cérémonie émouvante pour célébrer la réussite de nos élèves.\n\nParents, enseignants et anciens élèves étaient réunis pour cet événement marquant.",
     "category": "Événements",
     "date": "2025-07-25",
-    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/news-3.jpg",
     "author": "Communication"
   },
   {
@@ -5897,7 +5897,7 @@ export const seedNews: NewsRecord[] = [
     "content": "Nos collégiens confirment l'excellence du cycle collège.\n\nFélicitations aux élèves de 3ème et à leurs professeurs.",
     "category": "Résultats",
     "date": "2025-07-15",
-    "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-classroom.jpg",
     "author": "Censeur"
   }
 ];
@@ -6266,7 +6266,7 @@ export const seedSchool: any = {
   "hours": "Lun — Ven : 7h30 — 17h00",
   "hoursSaturday": "Sam : 8h00 — 12h00 (accueil administratif)",
   "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.5!2d47.5079!3d-18.8792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDUyJzQ1LjEiUyA0N8KwMzAnMjguNCJF!5e0!3m2!1sfr!2smg!4v1700000000000",
-  "heroImage": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=80",
+  "heroImage": "/images/hero-campus.jpg",
   "social": {
     "facebook": "https://facebook.com",
     "instagram": "https://instagram.com",
@@ -6277,7 +6277,7 @@ export const seedSchool: any = {
 export const seedDirector: any = {
   "name": "Dr. Ravelo Hasina",
   "title": "Directrice de l'établissement",
-  "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+  "photo": "/images/director.jpg",
   "message": "Depuis plus de 20 ans, notre établissement accompagne les élèves vers la réussite scolaire dans un environnement propice à l'apprentissage. Nous croyons en chaque enfant et nous nous engageons à lui offrir les meilleures conditions pour grandir, apprendre et réussir.",
   "signature": "Dr. Ravelo Hasina"
 };
@@ -6379,7 +6379,7 @@ export const seedLevels: any[] = [
     "name": "Primaire",
     "shortName": "Primaire",
     "icon": "BookOpen",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/level-primaire.jpg",
     "summary": "De la CP au CM2, un enseignement fondamental pour poser des bases solides.",
     "description": "Le cycle primaire de l'École Privée EduFlow accueille les élèves de 6 à 11 ans. Nous privilégions l'apprentissage actif, la lecture, le calcul et l'éveil scientifique dans un climat bienveillant.",
     "classes": [
@@ -6422,7 +6422,7 @@ export const seedLevels: any[] = [
     "name": "Collège",
     "shortName": "Collège",
     "icon": "School",
-    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-classroom.jpg",
     "summary": "De la 6ème à la 3ème, une formation complète pour préparer le brevet et le lycée.",
     "description": "Au collège, nos élèves approfondissent les disciplines fondamentales, développent leur autonomie et se préparent aux examens nationaux dans un cadre structuré et stimulant.",
     "classes": [
@@ -6460,7 +6460,7 @@ export const seedLevels: any[] = [
     "name": "Lycée",
     "shortName": "Lycée",
     "icon": "GraduationCap",
-    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/about-hero.jpg",
     "summary": "Des séries adaptées aux ambitions de chaque élève pour réussir le baccalauréat.",
     "description": "Le lycée EduFlow propose plusieurs séries pour permettre à chaque élève de construire un parcours cohérent avec ses forces et ses projets d'études supérieures.",
     "classes": [
@@ -6495,7 +6495,7 @@ export const seedSeries: any[] = [
     "code": "A",
     "name": "Série A",
     "subtitle": "Lettres et sciences humaines",
-    "image": "https://images.unsplash.com/photo-1456513080800-b6bbe0bb4ed1?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-a.jpg",
     "objectives": "Former des élèves à l'analyse littéraire, à l'expression écrite et orale, et à la compréhension des enjeux sociaux et culturels.",
     "mainSubjects": [
       "Français",
@@ -6519,7 +6519,7 @@ export const seedSeries: any[] = [
     "code": "C",
     "name": "Série C",
     "subtitle": "Mathématiques et sciences physiques",
-    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-c.jpg",
     "objectives": "Développer un raisonnement scientifique rigoureux et une maîtrise approfondie des mathématiques et de la physique.",
     "mainSubjects": [
       "Mathématiques",
@@ -6542,7 +6542,7 @@ export const seedSeries: any[] = [
     "code": "D",
     "name": "Série D",
     "subtitle": "Sciences de la vie et de la Terre",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/level-college.jpg",
     "objectives": "Préparer aux études médicales, biologiques et environnementales avec un socle scientifique solide.",
     "mainSubjects": [
       "SVT",
@@ -6566,7 +6566,7 @@ export const seedSeries: any[] = [
     "code": "L",
     "name": "Série L",
     "subtitle": "Langues et littérature",
-    "image": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-l.jpg",
     "objectives": "Renforcer les compétences linguistiques et littéraires pour les études en langues, communication et culture.",
     "mainSubjects": [
       "Français",
@@ -6590,7 +6590,7 @@ export const seedSeries: any[] = [
     "code": "OSE",
     "name": "Série OSE",
     "subtitle": "Organisation et sciences économiques",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/serie-ose.jpg",
     "objectives": "Initier à l'économie, à la gestion et à l'organisation des entreprises pour les filières tertiaires.",
     "mainSubjects": [
       "Économie",
@@ -6656,37 +6656,37 @@ export const seedInfrastructures: any[] = [
     "id": "infra-001",
     "name": "Bibliothèque",
     "description": "Plus de 8 000 ouvrages, espaces de lecture et accès numérique.",
-    "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-library.jpg"
   },
   {
     "id": "infra-002",
     "name": "Laboratoire",
     "description": "Laboratoires de sciences équipés pour les travaux pratiques.",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/level-college.jpg"
   },
   {
     "id": "infra-003",
     "name": "Salle informatique",
     "description": "40 postes modernisés pour l'initiation au numérique.",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-computer.jpg"
   },
   {
     "id": "infra-004",
     "name": "Terrain de sport",
     "description": "Terrain multisports et espaces pour l'éducation physique.",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "infra-005",
     "name": "Salle de classe",
     "description": "Salles lumineuses, climatisées et adaptées au travail en groupe.",
-    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-classroom.jpg"
   },
   {
     "id": "infra-006",
     "name": "Cantine",
     "description": "Restauration équilibrée préparée sur place chaque jour.",
-    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-canteen.jpg"
   }
 ];
 export const seedAdministration: any[] = [
@@ -6694,35 +6694,35 @@ export const seedAdministration: any[] = [
     "id": "admin-001",
     "name": "Dr. Ravelo Hasina",
     "role": "Directrice",
-    "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-4.jpg",
     "email": "direction@eduflow.mg"
   },
   {
     "id": "admin-002",
     "name": "Prof. Andry Martin",
     "role": "Proviseur",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "email": "proviseur@eduflow.mg"
   },
   {
     "id": "admin-003",
     "name": "Mme. Mialy Bernard",
     "role": "Censeur",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "email": "censeur@eduflow.mg"
   },
   {
     "id": "admin-004",
     "name": "M. Hery Rakoto",
     "role": "Surveillant général",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "email": "vie-scolaire@eduflow.mg"
   },
   {
     "id": "admin-005",
     "name": "Mme. Fanja Moreau",
     "role": "Comptable",
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "email": "comptabilite@eduflow.mg"
   }
 ];
@@ -6730,25 +6730,25 @@ export const seedPartners: any[] = [
   {
     "id": "part-001",
     "name": "Ministère de l'Éducation Nationale",
-    "logo": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=200&q=80",
+    "logo": "/images/about-hero.jpg",
     "description": "Partenaire institutionnel pour les programmes officiels."
   },
   {
     "id": "part-002",
     "name": "Université d'Antananarivo",
-    "logo": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=200&q=80",
+    "logo": "/images/about-hero.jpg",
     "description": "Orientation et passerelles vers l'enseignement supérieur."
   },
   {
     "id": "part-003",
     "name": "Alliance Française",
-    "logo": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=80",
+    "logo": "/images/gallery-2.jpg",
     "description": "Certification linguistique et échanges culturels."
   },
   {
     "id": "part-004",
     "name": "Fondation Éducation MG",
-    "logo": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=200&q=80",
+    "logo": "/images/infra-library.jpg",
     "description": "Bourses d'excellence pour les meilleurs élèves."
   }
 ];
@@ -6869,49 +6869,49 @@ export const seedSchoolLife: any = {
       "id": "discipline",
       "title": "Discipline",
       "description": "Un règlement clair, appliqué avec bienveillance, pour garantir le respect et la concentration.",
-      "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/infra-classroom.jpg"
     },
     {
       "id": "clubs",
       "title": "Clubs",
       "description": "Robotique, théâtre, journal, écologie, débat… 15 clubs pour développer les passions.",
-      "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/gallery-4.jpg"
     },
     {
       "id": "culture",
       "title": "Activités culturelles",
       "description": "Semaine culturelle, spectacles et sorties pour célébrer le patrimoine malgache et le monde.",
-      "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/gallery-3.jpg"
     },
     {
       "id": "sport",
       "title": "Sport",
       "description": "Basket, football, athlétisme et tournois interscolaires pour un corps et un esprit sains.",
-      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/infra-sport.jpg"
     },
     {
       "id": "biblio",
       "title": "Bibliothèque",
       "description": "Espace calme, ressources documentaires et accompagnement à la lecture.",
-      "image": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/infra-library.jpg"
     },
     {
       "id": "cantine",
       "title": "Cantine",
       "description": "Repas équilibrés préparés sur place, menus adaptés et hygiène rigoureuse.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/infra-canteen.jpg"
     },
     {
       "id": "transport",
       "title": "Transport scolaire",
       "description": "Navettes depuis plusieurs quartiers d'Antananarivo (sur inscription).",
-      "image": "https://images.unsplash.com/photo-1544620341-65bbaa1b3c8e?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/gallery-4.jpg"
     },
     {
       "id": "infirmiere",
       "title": "Infirmerie",
       "description": "Infirmière présente en journée pour les premiers soins et le suivi santé.",
-      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+      "image": "/images/gallery-5.jpg"
     }
   ]
 };
@@ -7152,7 +7152,7 @@ export const seedTestimonials: any[] = [
     "role": "Parent d'élève",
     "type": "parent",
     "content": "L'école accompagne vraiment mon fils. Les enseignants sont à l'écoute et la communication avec les parents est excellente.",
-    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-2.jpg"
   },
   {
     "id": "tst-002",
@@ -7160,7 +7160,7 @@ export const seedTestimonials: any[] = [
     "role": "Élève — Terminale C",
     "type": "eleve",
     "content": "Les cours sont stimulants et les professeurs nous préparent sérieusement au bac. Je me sens prêt pour mes études.",
-    "avatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-1.jpg"
   },
   {
     "id": "tst-003",
@@ -7168,7 +7168,7 @@ export const seedTestimonials: any[] = [
     "role": "Ancienne élève — Médecine",
     "type": "ancien",
     "content": "Grâce à EduFlow, j'ai obtenu mon bac avec mention et intégré la faculté de médecine. Une école qui marque pour la vie.",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+    "avatar": "/images/avatar-student-3.jpg"
   }
 ];
 export const seedGallery: any[] = [
@@ -7177,91 +7177,91 @@ export const seedGallery: any[] = [
     "title": "Cour de récréation",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-1.jpg"
   },
   {
     "id": "gal-002",
     "title": "Travail en classe",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-classroom.jpg"
   },
   {
     "id": "gal-003",
     "title": "Match de basket",
     "category": "sport",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "gal-004",
     "title": "Athlétisme",
     "category": "sport",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1517649763962-0c623066027b?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-sport.jpg"
   },
   {
     "id": "gal-005",
     "title": "Remise des diplômes",
     "category": "ceremonies",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/news-3.jpg"
   },
   {
     "id": "gal-006",
     "title": "Cérémonie de rentrée",
     "category": "ceremonies",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/about-hero.jpg"
   },
   {
     "id": "gal-007",
     "title": "Sortie au Parc Tsarasaotra",
     "category": "excursions",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-1.jpg"
   },
   {
     "id": "gal-008",
     "title": "Visite musée",
     "category": "excursions",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-2.jpg"
   },
   {
     "id": "gal-009",
     "title": "Club robotique",
     "category": "clubs",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/infra-computer.jpg"
   },
   {
     "id": "gal-010",
     "title": "Club théâtre",
     "category": "clubs",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-3.jpg"
   },
   {
     "id": "gal-011",
     "title": "Diplômés 2025",
     "category": "remise-des-diplomes",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-5.jpg"
   },
   {
     "id": "gal-012",
     "title": "Semaine culturelle malgache",
     "category": "journees-culturelles",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/gallery-3.jpg"
   },
   {
     "id": "gal-013",
     "title": "Présentation du campus (vidéo)",
     "category": "vie-scolaire",
     "type": "video",
-    "image": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/hero-campus.jpg",
     "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -7269,7 +7269,7 @@ export const seedGallery: any[] = [
     "title": "Journée sportive (vidéo)",
     "category": "sport",
     "type": "video",
-    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=800&q=80",
+    "image": "/images/infra-sport.jpg",
     "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -7277,7 +7277,7 @@ export const seedGallery: any[] = [
     "title": "Laboratoire de sciences",
     "category": "vie-scolaire",
     "type": "image",
-    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
+    "image": "/images/level-college.jpg"
   }
 ];
 export const seedTeam: any[] = [
@@ -7286,7 +7286,7 @@ export const seedTeam: any[] = [
     "name": "Jean Rakoto",
     "role": "Enseignant de Mathématiques",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-1.jpg",
     "bio": "15 ans d'expérience au lycée, passionné par l'accompagnement des séries C et D."
   },
   {
@@ -7294,7 +7294,7 @@ export const seedTeam: any[] = [
     "name": "Sophie Martin",
     "role": "Enseignante de Français",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Spécialiste de littérature et d'expression écrite au collège et lycée."
   },
   {
@@ -7302,7 +7302,7 @@ export const seedTeam: any[] = [
     "name": "Andry Razafy",
     "role": "Enseignant de SVT",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-5.jpg",
     "bio": "Responsable du laboratoire de sciences et des projets écologiques."
   },
   {
@@ -7310,7 +7310,7 @@ export const seedTeam: any[] = [
     "name": "Claire Moreau",
     "role": "Enseignante d'Anglais",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-parent-1.jpg",
     "bio": "Prépare les élèves aux certifications linguistiques internationales."
   },
   {
@@ -7318,7 +7318,7 @@ export const seedTeam: any[] = [
     "name": "Hery Dupont",
     "role": "Enseignant d'Histoire-Géo",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-2.jpg",
     "bio": "Passionné par l'histoire de Madagascar et l'éducation civique."
   },
   {
@@ -7326,7 +7326,7 @@ export const seedTeam: any[] = [
     "name": "Nomena Ravelo",
     "role": "Enseignante Primaire",
     "department": "enseignants",
-    "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80",
+    "photo": "/images/avatar-teacher-3.jpg",
     "bio": "Spécialisée dans l'apprentissage de la lecture au CP et CE1."
   }
 ];
@@ -7345,7 +7345,7 @@ export const seedFormations: any[] = [
     "description": "Développement web, bases de données et réseaux. Préparez-vous aux métiers du numérique.",
     "duration": "3 ans",
     "level": "Bac+3",
-    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/infra-computer.jpg",
     "icon": "Code"
   },
   {
@@ -7354,7 +7354,7 @@ export const seedFormations: any[] = [
     "description": "Management, ressources humaines et pilotage de projets d'entreprise.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/serie-ose.jpg",
     "icon": "Briefcase"
   },
   {
@@ -7363,7 +7363,7 @@ export const seedFormations: any[] = [
     "description": "Marketing digital, communication et stratégies commerciales.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/news-1.jpg",
     "icon": "Megaphone"
   },
   {
@@ -7372,7 +7372,7 @@ export const seedFormations: any[] = [
     "description": "Comptabilité générale, fiscalité et contrôle de gestion.",
     "duration": "2 ans",
     "level": "Bac+2",
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/news-2.jpg",
     "icon": "Calculator"
   },
   {
@@ -7381,7 +7381,7 @@ export const seedFormations: any[] = [
     "description": "Anglais, français professionnel et initiation au malgache académique.",
     "duration": "1 an",
     "level": "Certification",
-    "image": "https://images.unsplash.com/photo-1456513080800-b6bbe0bb4ed1?auto=format&fit=crop&w=600&q=80",
+    "image": "/images/serie-a.jpg",
     "icon": "Languages"
   }
 ];

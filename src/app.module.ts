@@ -24,9 +24,16 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { DeliveryModule } from './modules/delivery/delivery.module';
 import { PublicModule } from './modules/public/public.module';
 import { PortalModule } from './modules/portal/portal.module';
+import { BulletinModule } from './modules/bulletin/bulletin.module';
+import { BadgeModule } from './modules/badge/badge.module';
+import { ConfigModule } from '@nestjs/config';
+import { AiModule } from './ai/ai.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ 
+      isGlobal: true,
+    }),
     AuthModule,
     UsersModule,
     StudentsModule,
@@ -51,6 +58,9 @@ import { PortalModule } from './modules/portal/portal.module';
     DeliveryModule,
     PublicModule,
     PortalModule,
+    BulletinModule,
+    BadgeModule,
+    AiModule,
   ],
   controllers: [AppController],
 })

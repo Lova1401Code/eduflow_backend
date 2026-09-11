@@ -1,0 +1,455 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  super_admin
+  admin
+  teacher
+  parent
+  student
+}
+
+enum Gender {
+  M
+  F
+}
+
+enum StudentStatus {
+  actif
+  inactif
+  diplome
+}
+
+enum GradeType {
+  devoir
+  interrogation
+  examen
+}
+
+enum AbsenceStatus {
+  absent
+  retard
+  absent_journee
+}
+
+enum JustificationStatus {
+  none
+  approved
+  pending
+}
+
+enum PaymentMethod {
+  especes
+  mobile_money
+  virement
+  cheque
+}
+
+enum PaymentStatus {
+  paye
+  en_attente
+}
+
+enum DisciplineTarget {
+  students
+  teachers
+  all
+}
+
+enum AdmissionStatus {
+  pending
+  accepted
+  rejected
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  password           String
+  role               Role     @default(student)
+  firstName          String
+  lastName           String
+  name               String   @default("")
+  avatar             String   @default("")
+  phone              String   @default("")
+  teacherId          String?
+  studentId          String?
+  mustChangePassword Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  teacher      Teacher?      @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  student      Student?      @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  parentRecord Parent?       @relation(fields: [id], references: [userId], onDelete: SetNull)
+  messages     Message[]
+}
+
+model Student {
+  id         String         @id @default(cuid())
+  matricule  String         @unique
+  firstName  String
+  lastName   String
+  gender     Gender         @default(M)
+  classId    String
+  phone      String         @default("")
+  email      String         @default("")
+  photo      String         @default("")
+  status     StudentStatus  @default(actif)
+  birthDate  DateTime
+  address    String         @default("")
+  enrolledAt DateTime       @default(now())
+  linkCode   String?
+
+  class    Class       @relation(fields: [classId], references: [id])
+  user     User?       @relation(fields: [id], references: [studentId], onDelete: SetNull)
+  parents  StudentParent[]
+  grades   Grade[]
+  absences Absence[]
+  payments Payment[]
+
+  @@index([classId])
+  @@index([status])
+}
+
+model Teacher {
+  id         String   @id @default(cuid())
+  firstName  String
+  lastName   String
+  gender     Gender   @default(M)
+  email      String   @default("")
+  phone      String   @default("")
+  photo      String   @default("")
+  bio        String   @default("")
+  hireDate   DateTime
+  createdAt  DateTime @default(now())
+
+  user          User?          @relation(fields: [id], references: [teacherId], onDelete: SetNull)
+  subjects      Subject[]
+  classes       Class[]
+  grades        Grade[]
+  absences      Absence[]
+  assignments   Assignment[]
+  homeworks     Homework[]
+}
+
+model Class {
+  id           String   @id @default(cuid())
+  name         String
+  level        String
+  room         String   @default("")
+  teacherId    String?
+  capacity     Int      @default(0)
+  studentCount Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  teacher      Teacher?   @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  students     Student[]
+  grades       Grade[]
+  absences     Absence[]
+  assignments  Assignment[]
+  timetable    Timetable?
+  homeworks    Homework[]
+  payments     Payment[]
+}
+
+model Subject {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  coefficient Int      @default(1)
+  description String   @default("")
+
+  teachers     Teacher[]
+  grades       Grade[]
+  absences     Absence[]
+  assignments  Assignment[]
+  homeworks    Homework[]
+}
+
+model Grade {
+  id         String    @id @default(cuid())
+  studentId  String
+  classId    String
+  subjectId  String
+  teacherId  String
+  type       GradeType @default(devoir)
+  score      Float
+  coefficient Float     @default(1)
+  date       DateTime
+  comment    String     @default("")
+  periodId   String?
+  createdAt  DateTime   @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id])
+  teacher Teacher @relation(fields: [teacherId], references: [id])
+
+  @@index([studentId])
+  @@index([classId])
+  @@index([subjectId])
+}
+
+model Absence {
+  id                  String              @id @default(cuid())
+  studentId           String
+  classId             String
+  subjectId           String
+  teacherId           String
+  date                DateTime
+  startTime           String
+  endTime             String
+  status              AbsenceStatus       @default(absent)
+  justified           Boolean             @default(false)
+  justification       String?
+  justificationStatus JustificationStatus @default(none)
+  attachment          String?
+  attachmentName      String?
+  note                String              @default("")
+  createdAt           DateTime            @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id])
+  teacher Teacher @relation(fields: [teacherId], references: [id])
+
+  @@index([studentId])
+  @@index([classId])
+}
+
+model Parent {
+  id         String   @id @default(cuid())
+  firstName  String
+  lastName   String
+  gender     Gender   @default(M)
+  phone      String   @default("")
+  email      String   @default("")
+  photo      String   @default("")
+  address    String   @default("")
+  occupation String   @default("")
+  userId     String?
+  createdAt  DateTime @default(now())
+
+  user     User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  students StudentParent[]
+}
+
+model StudentParent {
+  studentId String
+  parentId  String
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  parent  Parent  @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, parentId])
+}
+
+model Payment {
+  id             String         @id @default(cuid())
+  reference      String         @unique
+  studentId      String
+  classId        String
+  periodId       String
+  periodLabel    String
+  amount         Float
+  method         PaymentMethod  @default(especes)
+  status         PaymentStatus  @default(en_attente)
+  date           DateTime
+  note           String         @default("")
+  transactionRef String?
+  operator       String?
+  phone          String?
+  reconciled     Boolean        @default(false)
+  reconciledAt   DateTime?
+  reconciledBy   String?
+  type           String?
+  createdAt      DateTime       @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([classId])
+}
+
+model AcademicConfig {
+  id         String   @id @default("singleton")
+  periodMode String
+  yearLabel  String
+  schoolName String
+  tuition    Json
+  fees       Json
+  mentions   Json
+  periods    Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Timetable {
+  id      String @id @default(cuid())
+  classId String @unique
+
+  class Class           @relation(fields: [classId], references: [id], onDelete: Cascade)
+  slots TimetableSlot[]
+}
+
+model TimetableSlot {
+  id         String   @id @default(cuid())
+  timetableId String
+  day        Int
+  start      String
+  end        String
+  subjectId  String
+  room       String   @default("")
+
+  timetable Timetable @relation(fields: [timetableId], references: [id], onDelete: Cascade)
+  subject   Subject   @relation(fields: [subjectId], references: [id])
+
+  @@index([timetableId])
+}
+
+model Assignment {
+  id            String   @id @default(cuid())
+  teacherId     String
+  classId       String
+  subjectId     String
+  isResponsible Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([teacherId, classId, subjectId])
+}
+
+model Conversation {
+  id              String   @id @default(cuid())
+  participantIds  String[]
+  participantRoles String[]
+  studentId       String?
+  subject         String
+  updatedAt       DateTime @updatedAt
+  createdAt       DateTime @default(now())
+
+  messages Message[]
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  conversationId  String
+  senderId        String
+  senderRole      String
+  body            String
+  createdAt       DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User          @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+}
+
+model Homework {
+  id          String   @id @default(cuid())
+  teacherId   String
+  classId     String
+  subjectId   String
+  title       String
+  description String
+  dueDate     DateTime
+  hasFile     Boolean  @default(false)
+  fileName    String?
+  fileDataUrl String?
+  createdAt   DateTime @default(now())
+
+  teacher      Teacher             @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  class        Class               @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subject      Subject             @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  submissions  HomeworkSubmission[]
+}
+
+model HomeworkSubmission {
+  id         String   @id @default(cuid())
+  homeworkId String
+  studentId  String
+  note       String   @default("")
+  fileName   String?
+  fileDataUrl String?
+  createdAt  DateTime @default(now())
+
+  homework Homework @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
+
+  @@index([homeworkId])
+  @@index([studentId])
+}
+
+model Discipline {
+  id          String           @id @default(cuid())
+  title       String
+  category    String
+  target      DisciplineTarget @default(all)
+  date        DateTime
+  author      String
+  published   Boolean          @default(false)
+  description String
+  createdAt   DateTime         @default(now())
+}
+
+model News {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  excerpt   String
+  content   String
+  category  String
+  date      DateTime
+  image     String   @default("")
+  author    String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id         String   @id @default(cuid())
+  title      String
+  message    String
+  role       String
+  link       String   @default("")
+  read       Boolean  @default(false)
+  type       String
+  studentIds String[]
+  createdAt  DateTime @default(now())
+}
+
+model AdmissionRequest {
+  id             String           @id @default(cuid())
+  firstName      String
+  lastName       String
+  gender         Gender           @default(M)
+  birthDate      DateTime
+  phone          String
+  email          String
+  parentName     String
+  levelRequested String
+  exam           String
+  year           String
+  status         AdmissionStatus  @default(pending)
+  notes          String           @default("")
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model ExamResult {
+  id        String   @id @default(cuid())
+  exam      String
+  year      String
+  rate      String
+  mentions  String
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
