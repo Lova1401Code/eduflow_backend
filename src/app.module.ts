@@ -28,12 +28,14 @@ import { BulletinModule } from './modules/bulletin/bulletin.module';
 import { BadgeModule } from './modules/badge/badge.module';
 import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module';
+import { MockDatabaseModule } from './infrastructure/mock/mock-database.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ 
       isGlobal: true,
     }),
+    MockDatabaseModule,
     AuthModule,
     UsersModule,
     StudentsModule,
