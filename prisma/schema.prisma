@@ -78,15 +78,15 @@ model User {
   name               String   @default("")
   avatar             String   @default("")
   phone              String   @default("")
-  teacherId          String?
-  studentId          String?
+  teacherId          String?  @unique
+  studentId          String?  @unique
   mustChangePassword Boolean  @default(false)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
   teacher      Teacher?      @relation(fields: [teacherId], references: [id], onDelete: SetNull)
   student      Student?      @relation(fields: [studentId], references: [id], onDelete: SetNull)
-  parentRecord Parent?       @relation(fields: [id], references: [userId], onDelete: SetNull)
+  parentRecord Parent?       @relation
   messages     Message[]
 }
 
@@ -107,7 +107,7 @@ model Student {
   linkCode   String?
 
   class    Class       @relation(fields: [classId], references: [id])
-  user     User?       @relation(fields: [id], references: [studentId], onDelete: SetNull)
+  user     User?       @relation
   parents  StudentParent[]
   grades   Grade[]
   absences Absence[]
@@ -129,7 +129,7 @@ model Teacher {
   hireDate   DateTime
   createdAt  DateTime @default(now())
 
-  user          User?          @relation(fields: [id], references: [teacherId], onDelete: SetNull)
+  user          User?          @relation
   subjects      Subject[]
   classes       Class[]
   grades        Grade[]
@@ -165,11 +165,12 @@ model Subject {
   coefficient Int      @default(1)
   description String   @default("")
 
-  teachers     Teacher[]
-  grades       Grade[]
-  absences     Absence[]
-  assignments  Assignment[]
-  homeworks    Homework[]
+  teachers       Teacher[]
+  grades         Grade[]
+  absences       Absence[]
+  assignments    Assignment[]
+  homeworks      Homework[]
+  timetableSlots TimetableSlot[]
 }
 
 model Grade {
@@ -233,7 +234,7 @@ model Parent {
   photo      String   @default("")
   address    String   @default("")
   occupation String   @default("")
-  userId     String?
+  userId     String?  @unique
   createdAt  DateTime @default(now())
 
   user     User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
