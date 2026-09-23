@@ -1,6 +1,7 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { GoogleGenAI } from '@google/genai';
+import { buildSystemPrompt, EduFlowRole } from './eduflow.prompts';
 
 @Injectable()
 export class AiService {
@@ -16,11 +17,16 @@ export class AiService {
     this.genAI = new GoogleGenAI({ apiKey });
   }
 
-  async generate(message: string): Promise<string> {
+  async generate(message: string, role: EduFlowRole | null = null): Promise<string> {
     try {
+      const systemPrompt = buildSystemPrompt(role);
+
       const response = await this.genAI.models.generateContent({
         model: 'gemini-3.6-flash',
         contents: message,
+        config: {
+          systemInstruction: systemPrompt,
+        },
       });
 
       return response.text || "Aucune réponse générée.";
