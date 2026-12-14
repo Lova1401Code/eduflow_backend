@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "EduFlow Backend - Mock API (NestJS)",
   "license": "MIT",
+  "engines": { "node": ">=20.0.0" },
   "scripts": {
     "build": "nest build",
     "start": "nest start",
@@ -22,13 +23,13 @@
     "@nestjs/core": "^11.0.0",
     "@nestjs/jwt": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/throttler": "^6.7.1",
+    "@prisma/client": "^6.16.2",
     "bcryptjs": "^2.4.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
-    "openai": "^6.49.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "@prisma/client": "^6.16.2"
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.0",

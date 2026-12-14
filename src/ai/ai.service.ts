@@ -1,10 +1,11 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { GoogleGenAI } from '@google/genai';
 import { buildSystemPrompt, EduFlowRole } from './eduflow.prompts';
 
 @Injectable()
 export class AiService {
+  private readonly logger = new Logger(AiService.name);
   private readonly genAI: GoogleGenAI;
 
   constructor(private readonly configService: ConfigService) {
@@ -31,8 +32,9 @@ export class AiService {
 
       return response.text || "Aucune réponse générée.";
     } catch (error) {
+      this.logger.error(`Erreur Gemini: ${error?.message ?? error}`);
       throw new InternalServerErrorException(
-        `Erreur avec le service Gemini IA : ${error.message}`,
+        'Le service IA est temporairement indisponible. Veuillez réessayer plus tard.',
       );
     }
   }

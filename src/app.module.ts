@@ -27,7 +27,9 @@ import { PortalModule } from './modules/portal/portal.module';
 import { BulletinModule } from './modules/bulletin/bulletin.module';
 import { BadgeModule } from './modules/badge/badge.module';
 import { ConfigModule } from '@nestjs/config';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AiModule } from './ai/ai.module';
+import { HealthModule } from './modules/health/health.module';
 import { MockDatabaseModule } from './infrastructure/mock/mock-database.module';
 
 @Module({
@@ -35,6 +37,7 @@ import { MockDatabaseModule } from './infrastructure/mock/mock-database.module';
     ConfigModule.forRoot({ 
       isGlobal: true,
     }),
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 10 }]),
     MockDatabaseModule,
     AuthModule,
     UsersModule,
@@ -63,6 +66,7 @@ import { MockDatabaseModule } from './infrastructure/mock/mock-database.module';
     BulletinModule,
     BadgeModule,
     AiModule,
+    HealthModule,
   ],
   controllers: [AppController],
 })

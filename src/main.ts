@@ -18,7 +18,6 @@ async function bootstrap() {
 
   const port = Number(process.env.PORT) || 4001;
   await app.listen(port);
-  Logger.log(`Clé Grok trouvée : ${process.env.GROQ_API_KEY ? 'OUI ✅' : 'NON ❌'}`, 'Bootstrap');
   Logger.log(`EduFlow backend running on http://localhost:${port}/api`, 'Bootstrap');
 }
 
