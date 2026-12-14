@@ -7,11 +7,17 @@ export class HealthController {
 
   @Get()
   async check() {
+    let rows: { now: Date }[];
     try {
-      await this.prisma.$queryRaw`SELECT 1`;
+      rows = await this.prisma.$queryRaw`SELECT now() as now`;
     } catch {
       throw new ServiceUnavailableException('Database unavailable');
     }
-    return { status: 'ok', timestamp: new Date().toISOString() };
+    return {
+      status: 'ok',
+      db: 'ok',
+      dbTime: rows[0]?.now,
+      timestamp: new Date().toISOString(),
+    };
   }
 }
